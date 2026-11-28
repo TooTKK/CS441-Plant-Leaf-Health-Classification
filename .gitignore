@@ -1,0 +1,25 @@
+# Data, weights, and local artifacts
+/data/*
+!/data/README.md
+/leaf-health-dataset/
+/checkpoints/
+/runs/
+*.zip
+*.tar
+*.tar.gz
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.npy
+*.npz
+
+# Environments, caches, and local secrets
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*

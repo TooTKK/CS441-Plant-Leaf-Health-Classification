@@ -1,0 +1,2 @@
+# Dataset verification only; model dependencies will be added with implementation.
+Pillow>=10

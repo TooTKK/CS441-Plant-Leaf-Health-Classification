@@ -1,9 +1,13 @@
-# Image files are shared separately
+# Data notes
 
-The prepared archives are named `training_validation.zip` and `independent_test_candidates.zip`.
+Download the two ZIPs from the repository's `data-v1` release and extract them into the repository root. Image files are not tracked in Git.
 
-Extract both into the same parent folder to obtain `leaf-health-dataset/`, then supply this folder as `--data-root` to the verifier. Archive download links have not yet been hosted online; ask the project team for the files. Do not assume these local filenames are public URLs.
+- `train/` and `val/`: tomato, grape, apple; Healthy=0, Diseased=1. Original disease labels and leaf IDs are retained in `metadata/`.
+- `test_pending_review/`: 107 independently collected photos of the same three crops (45 tomato, 37 grape, 25 apple), pending team review. Do not use them to train or select hyperparameters.
+- Directories are named `0_healthy` and `1_diseased` to preserve the label order.
 
-The archives contain actual images and their metadata. This GitHub repository stores only manifests and documentation, not image files. Keep `test_pending_review/` separate from training and validation. Do not train or tune hyperparameters using it.
+Training source: [PlantVillage official release](https://huggingface.co/datasets/mohanty/PlantVillage), whose data card declares CC-BY-SA-3.0. Citation: Mohanty, Hughes & Salathe (2016), DOI: [10.3389/fpls.2016.01419](https://doi.org/10.3389/fpls.2016.01419).
 
-Check source-specific image licenses before redistribution. Do not commit large archives or unknown-license photos to this repository.
+Test sources, photo credits, licenses, and label evidence are in `metadata/test_candidates.csv`. Screening was AI-assisted; apparently healthy is not expert-certified disease-free. Please review labels and possible same-plant photos before freezing the test set. Source/background differences and unseen disease types may affect results.
+
+These downloads are for private class collaboration. Some test-photo redistribution permissions are unknown; do not make those photos public without checking. Follow each source's attribution and license requirements.

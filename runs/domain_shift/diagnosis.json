@@ -1,0 +1,80 @@
+{
+  "checkpoint_sha256": "ace9080c7506350468677c02309d9f626f2edb37649cf1b22a26c57cc1d72a27",
+  "matched_original_decisions": 131,
+  "method": {
+    "independent": "All 41 visually supported healthy photos, one manually outlined rectangle per photo, converted to a centered square with 12% margin and clipped to the image. A frame already filled by a leaf is kept intact.",
+    "validation": "30 healthy photos per crop randomly selected from the fixed validation manifest, seed 76017. Three different same-crop scenes sampled from the 41 photos, seed 11447.",
+    "mask": "Convex hull from the official segmented leaf, expanded to include connected green or dark foreground in the original. Original pixels are kept inside the hull and its 9 px margin. A 9 px outer band blends the backdrop. The saved PNG gives the exact keep weight.",
+    "flat_controls": "Constant RGB equals the weighted mean of the area being replaced in the original or the same field scene. Each scene and its flat-color control use the same leaf, framing, and keep mask.",
+    "half_size": "The original leaf and its keep mask are resized together to 50% width and height around their common centroid, on the identical solid or textured backdrop used for the full-size leaf.",
+    "inference": "CPU float32; EXIF, RGB, bilinear resize to 192x192, ImageNet normalization, frozen epoch 6, threshold 0.5. Diagnostic variants only."
+  },
+  "counts": {
+    "independent/original": {
+      "n": 41,
+      "predicted_diseased": 40,
+      "median_p_diseased": 0.9999895095825195
+    },
+    "independent/leaf_crop": {
+      "n": 41,
+      "predicted_diseased": 40,
+      "median_p_diseased": 0.9999920129776001
+    },
+    "validation/original": {
+      "n": 90,
+      "predicted_diseased": 0,
+      "median_p_diseased": 2.632843916217098e-07
+    },
+    "validation/flat_original_color": {
+      "n": 90,
+      "predicted_diseased": 0,
+      "median_p_diseased": 1.4155502867652103e-06
+    },
+    "validation/half_flat_original_color": {
+      "n": 90,
+      "predicted_diseased": 5,
+      "median_p_diseased": 0.021042926236987114
+    },
+    "validation/flat_field_color": {
+      "n": 270,
+      "predicted_diseased": 0,
+      "median_p_diseased": 7.580515102745267e-06
+    },
+    "validation/half_flat_field_color": {
+      "n": 270,
+      "predicted_diseased": 78,
+      "median_p_diseased": 0.09503398463129997
+    },
+    "validation/field_scene": {
+      "n": 270,
+      "predicted_diseased": 132,
+      "median_p_diseased": 0.41866739094257355
+    },
+    "validation/half_field_scene": {
+      "n": 270,
+      "predicted_diseased": 270,
+      "median_p_diseased": 0.9999925494194031
+    }
+  },
+  "field_crop_changes": {
+    "false_positive_to_healthy": 0,
+    "healthy_to_false_positive": 0
+  },
+  "field_scene_by_repeat": {
+    "1": {
+      "n": 90,
+      "predicted_diseased": 42,
+      "median_p_diseased": 0.30059491097927094
+    },
+    "2": {
+      "n": 90,
+      "predicted_diseased": 44,
+      "median_p_diseased": 0.4150916635990143
+    },
+    "3": {
+      "n": 90,
+      "predicted_diseased": 46,
+      "median_p_diseased": 0.5666442513465881
+    }
+  }
+}

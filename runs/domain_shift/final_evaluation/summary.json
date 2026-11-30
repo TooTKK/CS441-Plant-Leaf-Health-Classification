@@ -1,0 +1,220 @@
+{
+  "checkpoint_sha256": "ace9080c7506350468677c02309d9f626f2edb37649cf1b22a26c57cc1d72a27",
+  "final_manifest_sha256": "e6bd03fc46053554068ef5cda64d37158db4eac90f9cae6d75d06cca2fbc9146",
+  "method": {
+    "leaf_sample": "The 90 previously sampled PlantVillage healthy validation photos with existing foreground keep masks, 30 per crop.",
+    "distinct_validation_leaf_ids": 83,
+    "scene_sample": "All 24 apparently healthy final-evaluation photos, eight per crop. Every validation photo was paired with all eight scenes of its crop. Scenes include other foliage and objects.",
+    "repetitions": "Each full and half-size condition contains the same 720 leaf-scene pairings. The experimental unit is a pairing and validation photos and field scenes are reused.",
+    "flat": "Uniform background matching mean RGB in the replacement region of the corresponding scene at full size. The same color was kept for the half-size condition.",
+    "full": "The original validation photo pixels were retained in the saved leaf mask, including its margin and feathered outer band. The mean-color and real-scene versions have identical pixels inside the protected mask.",
+    "half": "Resize the original leaf plus mask to half the width and height about its centroid and composite onto the same backdrop. See runs/domain_shift/diagnose.py.",
+    "inference": "Fixed epoch 6 checkpoint in eval mode, CPU float32, original RGB preprocessing and threshold p(disease) > 0.5. These are post-evaluation diagnostic composites."
+  },
+  "by_condition": {
+    "original": {
+      "count": 90,
+      "called_diseased": 0,
+      "called_diseased_fraction": 0.0,
+      "median_p_diseased": 2.632843916217098e-07
+    },
+    "full_flat": {
+      "count": 720,
+      "called_diseased": 5,
+      "called_diseased_fraction": 0.006944444444444444,
+      "median_p_diseased": 9.39696337809437e-06
+    },
+    "full_scene": {
+      "count": 720,
+      "called_diseased": 422,
+      "called_diseased_fraction": 0.5861111111111111,
+      "median_p_diseased": 0.7553441822528839
+    },
+    "half_flat": {
+      "count": 720,
+      "called_diseased": 262,
+      "called_diseased_fraction": 0.3638888888888889,
+      "median_p_diseased": 0.15369053930044174
+    },
+    "half_scene": {
+      "count": 720,
+      "called_diseased": 716,
+      "called_diseased_fraction": 0.9944444444444445,
+      "median_p_diseased": 0.9999945163726807
+    }
+  },
+  "by_species": {
+    "Apple": {
+      "original": {
+        "count": 30,
+        "called_diseased": 0,
+        "called_diseased_fraction": 0.0,
+        "median_p_diseased": 1.3239445024737506e-06
+      },
+      "full_flat": {
+        "count": 240,
+        "called_diseased": 0,
+        "called_diseased_fraction": 0.0,
+        "median_p_diseased": 5.5230186717381e-06
+      },
+      "full_scene": {
+        "count": 240,
+        "called_diseased": 153,
+        "called_diseased_fraction": 0.6375,
+        "median_p_diseased": 0.8201453387737274
+      },
+      "half_flat": {
+        "count": 240,
+        "called_diseased": 24,
+        "called_diseased_fraction": 0.1,
+        "median_p_diseased": 0.03461983986198902
+      },
+      "half_scene": {
+        "count": 240,
+        "called_diseased": 240,
+        "called_diseased_fraction": 1.0,
+        "median_p_diseased": 0.9999956488609314
+      }
+    },
+    "Grape": {
+      "original": {
+        "count": 30,
+        "called_diseased": 0,
+        "called_diseased_fraction": 0.0,
+        "median_p_diseased": 8.065451240213406e-08
+      },
+      "full_flat": {
+        "count": 240,
+        "called_diseased": 0,
+        "called_diseased_fraction": 0.0,
+        "median_p_diseased": 7.109666171345452e-07
+      },
+      "full_scene": {
+        "count": 240,
+        "called_diseased": 62,
+        "called_diseased_fraction": 0.25833333333333336,
+        "median_p_diseased": 0.03455127961933613
+      },
+      "half_flat": {
+        "count": 240,
+        "called_diseased": 169,
+        "called_diseased_fraction": 0.7041666666666667,
+        "median_p_diseased": 0.9274966418743134
+      },
+      "half_scene": {
+        "count": 240,
+        "called_diseased": 236,
+        "called_diseased_fraction": 0.9833333333333333,
+        "median_p_diseased": 0.9999988079071045
+      }
+    },
+    "Tomato": {
+      "original": {
+        "count": 30,
+        "called_diseased": 0,
+        "called_diseased_fraction": 0.0,
+        "median_p_diseased": 2.3504281188024834e-07
+      },
+      "full_flat": {
+        "count": 240,
+        "called_diseased": 5,
+        "called_diseased_fraction": 0.020833333333333332,
+        "median_p_diseased": 6.640332503593527e-05
+      },
+      "full_scene": {
+        "count": 240,
+        "called_diseased": 207,
+        "called_diseased_fraction": 0.8625,
+        "median_p_diseased": 0.9908235371112823
+      },
+      "half_flat": {
+        "count": 240,
+        "called_diseased": 69,
+        "called_diseased_fraction": 0.2875,
+        "median_p_diseased": 0.09916871041059494
+      },
+      "half_scene": {
+        "count": 240,
+        "called_diseased": 240,
+        "called_diseased_fraction": 1.0,
+        "median_p_diseased": 0.9999736547470093
+      }
+    }
+  },
+  "validation_original_decisions_matching_saved_evaluation": 90,
+  "final_roc_auc_from_saved_probabilities": 0.5625,
+  "final_score_distributions": {
+    "apparently_healthy": {
+      "count": 24,
+      "min": 0.712674439,
+      "median": 0.9999893308000001,
+      "above_0_99": 21
+    },
+    "diseased": {
+      "count": 24,
+      "min": 0.9914593697,
+      "median": 0.9999902844499999,
+      "above_0_99": 24
+    }
+  },
+  "paired_flips": {
+    "full_flat__full_scene": {
+      "healthy_to_diseased": 417,
+      "diseased_to_healthy": 0
+    },
+    "full_scene__half_scene": {
+      "healthy_to_diseased": 294,
+      "diseased_to_healthy": 0
+    },
+    "half_flat__half_scene": {
+      "healthy_to_diseased": 454,
+      "diseased_to_healthy": 0
+    }
+  },
+  "illustration_credits": {
+    "Apple": {
+      "validation_foreground": "data/val/0_healthy/Apple__4ab36472-9140-4bab-a351-008dd4845fde___RS_HL 5870.JPG",
+      "validation_image_source": "PlantVillage, CC BY-SA 3.0",
+      "field_photo": "inat_565860132",
+      "field_photo_url": "https://www.inaturalist.org/photos/565860132",
+      "field_creator": "(c) Thomas Gyselinck, some rights reserved (CC BY)",
+      "field_license": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Masked validation leaf composited onto field scene, or flat color derived from that scene. Final column reduces leaf width and height by half."
+    },
+    "Grape": {
+      "validation_foreground": "data/val/0_healthy/Grape__cf290224-e5ca-4d0b-8037-c147acfc290d___Mt.N.V_HL 6049.JPG",
+      "validation_image_source": "PlantVillage, CC BY-SA 3.0",
+      "field_photo": "inat_457946788",
+      "field_photo_url": "https://www.inaturalist.org/photos/457946788",
+      "field_creator": "(c) Ross Krisztina, some rights reserved (CC BY)",
+      "field_license": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Masked validation leaf composited onto field scene, or flat color derived from that scene. Final column reduces leaf width and height by half."
+    },
+    "Tomato": {
+      "validation_foreground": "data/val/0_healthy/Tomato__20b835ac-a3bb-48ce-bb0d-5eb9a0d6ca56___RS_HL 9772.JPG",
+      "validation_image_source": "PlantVillage, CC BY-SA 3.0",
+      "field_photo": "inat_559577491",
+      "field_photo_url": "https://www.inaturalist.org/photos/559577491",
+      "field_creator": "(c) Henry Miller, some rights reserved (CC BY)",
+      "field_license": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Masked validation leaf composited onto field scene, or flat color derived from that scene. Final column reduces leaf width and height by half."
+    }
+  },
+  "illustration_plantvillage_source": "https://huggingface.co/datasets/mohanty/PlantVillage",
+  "illustration_plantvillage_license": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "project_splits": {
+    "train": {
+      "Diseased": 16045,
+      "Healthy": 2925
+    },
+    "validation": {
+      "Diseased": 4013,
+      "Healthy": 734
+    },
+    "train_and_validation_source": "https://huggingface.co/datasets/mohanty/PlantVillage/resolve/main/data.zip",
+    "overlap_of_recorded_leaf_ids": 0,
+    "overlap_of_file_sha256": 0,
+    "validation_correct": 4742,
+    "validation_healthy_called_diseased": 2
+  }
+}

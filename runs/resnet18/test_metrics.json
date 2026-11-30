@@ -1,0 +1,56 @@
+{
+  "split": "test_candidates",
+  "label_status": "pending team review",
+  "selected_epoch": 6,
+  "checkpoint_sha256": "ace9080c7506350468677c02309d9f626f2edb37649cf1b22a26c57cc1d72a27",
+  "decision_threshold_diseased": 0.5,
+  "device": "cuda",
+  "metrics": {
+    "count": 107,
+    "correct": 46,
+    "accuracy": 0.42990654205607476,
+    "balanced_accuracy": 0.5158730158730158,
+    "macro_f1": 0.3260712441920496,
+    "class_metrics": {
+      "healthy": {
+        "precision": 1.0,
+        "recall": 0.031746031746031744,
+        "f1-score": 0.06153846153846154,
+        "support": 63.0
+      },
+      "diseased": {
+        "precision": 0.41904761904761906,
+        "recall": 1.0,
+        "f1-score": 0.5906040268456376,
+        "support": 44.0
+      }
+    },
+    "confusion_true_rows_predicted_columns_0_then_1": [
+      [
+        2,
+        61
+      ],
+      [
+        0,
+        44
+      ]
+    ]
+  },
+  "by_species": {
+    "Apple": {
+      "correct": 10,
+      "count": 25,
+      "accuracy": 0.4
+    },
+    "Grape": {
+      "correct": 13,
+      "count": 37,
+      "accuracy": 0.35135135135135137
+    },
+    "Tomato": {
+      "correct": 23,
+      "count": 45,
+      "accuracy": 0.5111111111111111
+    }
+  }
+}

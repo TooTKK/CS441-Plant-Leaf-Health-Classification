@@ -1,0 +1,115 @@
+{
+  "model": "ResNet18",
+  "selected_epoch": 6,
+  "split": "final_evaluation",
+  "checkpoint_sha256": "ace9080c7506350468677c02309d9f626f2edb37649cf1b22a26c57cc1d72a27",
+  "manifest_sha256": "e6bd03fc46053554068ef5cda64d37158db4eac90f9cae6d75d06cca2fbc9146",
+  "device": "cpu",
+  "image_size": 192,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "transform": "EXIF transpose, RGB, bilinear full-frame resize, normalize",
+  "decision_rule": "p_diseased > 0.5",
+  "metrics": {
+    "count": 48,
+    "correct": 24,
+    "accuracy": 0.5,
+    "balanced_accuracy": 0.5,
+    "macro_f1": 0.3333333333333333,
+    "class_metrics": {
+      "healthy": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 24.0
+      },
+      "diseased": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 24.0
+      }
+    },
+    "confusion_true_rows_predicted_columns_0_then_1": [
+      [
+        0,
+        24
+      ],
+      [
+        0,
+        24
+      ]
+    ]
+  },
+  "by_species": {
+    "Apple": {
+      "correct": 8,
+      "count": 16,
+      "accuracy": 0.5,
+      "apparently_healthy": {
+        "correct": 0,
+        "count": 8,
+        "accuracy": 0.0
+      },
+      "diseased": {
+        "correct": 8,
+        "count": 8,
+        "accuracy": 1.0
+      }
+    },
+    "Grape": {
+      "correct": 8,
+      "count": 16,
+      "accuracy": 0.5,
+      "apparently_healthy": {
+        "correct": 0,
+        "count": 8,
+        "accuracy": 0.0
+      },
+      "diseased": {
+        "correct": 8,
+        "count": 8,
+        "accuracy": 1.0
+      }
+    },
+    "Tomato": {
+      "correct": 8,
+      "count": 16,
+      "accuracy": 0.5,
+      "apparently_healthy": {
+        "correct": 0,
+        "count": 8,
+        "accuracy": 0.0
+      },
+      "diseased": {
+        "correct": 8,
+        "count": 8,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "diseased_by_training_coverage": {
+    "seen_disease_type_for_crop": {
+      "correct": 12,
+      "count": 12,
+      "accuracy": 1.0
+    },
+    "unseen_disease_type_for_crop": {
+      "correct": 12,
+      "count": 12,
+      "accuracy": 1.0
+    }
+  },
+  "prediction_counts": {
+    "healthy": 0,
+    "diseased": 48
+  }
+}

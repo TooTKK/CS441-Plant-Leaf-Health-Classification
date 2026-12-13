@@ -1,5 +1,7 @@
 # LeafCheck for Android
 
+[See the real-device screenshots and follow the two-photo gallery walkthrough.](../reports/final/README.md#leafcheck-on-android)
+
 The app runs the context classifier on the phone. It has no Internet permission. Take a photo with the system camera or select an image through the Android document picker. These system screens follow the phone's language settings. The LeafCheck interface is in English. The native app targets 64-bit ARM devices running Android 9 or newer. This build was tested on a Xiaomi 15 Pro running Android 16.
 
 ## Using the app

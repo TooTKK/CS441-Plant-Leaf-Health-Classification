@@ -1,0 +1,138 @@
+T051 1 c Repeated patches of white spotting across several blades, also some holes
+T067 1 w Dense yellow speckling across several leaflets on the right
+T073 1 w Clusters of dark round spots on the low leaflets by the wall
+T122 1 w Several small dark spots on yellowed lower and left leaflets
+T223 1 c Group of brown spots on the yellow foreground leaflet and a pale margin lesion
+T260 1 c Multiple small pale spots on the upper and side leaflets
+T306 1 c Dense pale flecks and browning across multiple leaflets against dark background
+T407 1 w Dark and purple blotches and fine speckling on the lower leaves below fruit
+T424 1 c Clustered brown and pale spots near the veins of several leaflets
+T448 1 w Brown patches with yellow margins on several lower leaflets among the tomatoes
+T459 1 w Multiple discrete pale circular spots above the red fruit and on the lower left
+A001 1 w Clusters of reddish brown specks on leaves above and between the red apples
+A008 1 w Brown circular spots along the midrib and on an adjacent yellow patch
+A011 1 w Repeated brown flecks on green and yellow leaves near the fruit
+A022 1 w Several brown speckles and an oval brown patch on the upper right blade
+A031 1 w Distinct brown dots on several blades above and below the red apples
+A038 1 c Dense reddish spotting on the lower left blade and upper foliage
+A041 1 w A cluster of dark irregular lesions on the yellow leaf below the fruit
+A042 1 w Multiple distinct dark spots on a pale leaf under the center apples
+A045 1 c Repeated round pale tan patches on several blades
+A063 1 w Several circular yellow spots with darker centers on adjacent green leaves
+A083 1 w Reddish brown patches bordered by yellow on two upper leaves
+A091 1 c Dark purple blotches flanked by lighter green tissue on the near blade
+A095 1 c Discrete brown circular lesions on the two leaves right of the apples
+A096 1 c Several reddish rimmed spots of different sizes on the held branch
+A110 1 c Clusters of brown spots with pale centers on the right hanging blade
+A112 1 c Multiple discrete tan patches and darker spots on the lower leaves
+A127 1 c Purple spots on the upper blade and larger dark patches beside the apple
+A145 1 w Repeated reddish brown spots on blades just to the right of the fruit
+A146 1 w Multiple vivid red patches on the green leaves along the branch
+A151 1 c Extensive irregular rust colored lesions and small spots next to the red apple
+A152 1 c Numerous discrete brown spots on several yellow green leaves against bark
+A159 1 w Repeated reddish dots on the upper and right branches
+A179 1 w Distinct patches of dark spotting across shiny leaves near the green apples
+A002 0 w Green canopy and clear near shoot with no visible lesions
+A006 0 w Even green blades radiating above the red fruit
+A010 0 w Dark green foliage with intact veins beside the fruit cluster
+A016 0 c Green blades around the apple with no distinct lesions
+A017 0 w Smooth green foliage surrounding the pair of apples
+A024 0 w Backlit green leaves by the water, isolated hole only
+A028 0 c Pale underside and healthy looking green blade tips in hand
+A034 0 c Dark intact blades on both sides of the large apple
+A037 0 w Green blades on an extended shoot without clear spotting
+A039 0 w Backlit green leaves on the near shoot with no clear symptom pattern
+A043 0 w Long green blades along the central stems without focal lesions
+A047 0 c Light green near blades without distinct spots
+A050 0 c Uniform pale undersides, small edge holes only
+A054 0 c Leaf underside in hand without visible lesions
+A069 0 c Flat green blades on near branches with no clear spot pattern
+A070 0 w Green and silvery blades along the branch without clear lesions
+A071 0 w Green shoot by the yellow green apples without distinct lesions
+A073 0 c Detached leafy twig with uniform blades
+A074 0 w Light green leaves beside the apple without focal spots
+A081 0 w Even green foliage around slim light stems and fruit
+A082 0 c Glossy green blades held up, minor edge notches only
+A085 0 w Green blades around hanging fruit without visible foliar lesions
+A089 0 w Clear green blades behind the small green apple
+A094 0 w Green leaves along the forked branch without patterned lesions
+G003 1 c Dense dark flecks and blotches covering the leaf over the grapes
+G035 1 c Repeated round brown lesions with darker centers on the yellow blades
+G036 1 c Small rust and pale spots clustered on the left blade under green grapes
+G037 1 w Dark angular spots on upper green blades with broad brown marginal lesions
+G048 1 c Reddish lesion with a pale center and smaller spots on surrounding lobes
+G052 1 w Dark maroon patches and pale centers on blades above and left of grapes
+G059 1 c Cluster of purple bordered tan lesions near the center and smaller satellite spots
+G068 1 w Brown patches along veins and margin of the lighter center blade
+G080 1 c Repeated dark spots on mottled yellow green leaves by the vine
+G102 1 w Scattered rust spots and brown areas along margins on several leaves
+G112 1 c Multiple small reddish lesions on the broad upper blade
+G124 1 c Large cream and pink patches between green veins with brown lesion edges
+G130 1 c Localized clusters of small yellow dots across the large central leaf
+G136 1 w Dark speckled patches across yellow tissue between veins
+G144 1 w Several groups of dark spots on green leaves right of the fruit
+G145 1 c Dark spots on both the red front leaf and green leaves behind it
+G152 1 c Circular yellow mottling and brown localized patches on grape leaves
+G153 1 c Speckled brown areas and larger dry blotches spreading across blade
+G163 1 c Numerous red dots coalescing into patterned patches between veins
+G168 1 c Distinct white powdery islands on underside of blade near green grapes
+G187 1 w Clusters of red lesions along lobes at lower right and left of yellow leaves
+G001 0 c Clear green lobes with a few holes and no visible lesions
+G005 0 w Sunlit vine at fence with no obvious lesions
+G006 0 w Even green leaves along the central shoot
+G011 0 c Green backlit leaves alongside red grapes
+G013 0 c Smooth green leaves over stone background
+G014 0 w Pale green vine with no clear symptom pattern
+G018 0 c Broad green blades with even color
+G019 0 w Even green leaves between the flower clusters
+G027 0 w Green lobes on a low trailing shoot
+G030 0 w Uniform young leaves on a stem against woody branches
+G034 0 c Pale green lobed blades without distinctive lesions
+G038 0 c Green blades over clusters with isolated holes
+G040 0 c Sunlit young blades against rocks without spotting
+G051 0 c Green blades without clustered spots, small tear on the upper leaf
+G055 0 c Green lobed leaves and clean undersides above green grapes
+G058 0 c Even green foliage to either side of the bunch
+G066 0 c Clear green blades in front of the flowers
+G070 0 w New green growth over water, isolated holes only
+G072 0 w Green blades against a light wall with no distinct lesions
+G079 0 w Green leaves around the young cluster
+G083 0 c Single green blade with intact venation
+G085 0 c Green blades bordering a bunch without visible lesions
+G090 0 c Small vine with clear green leaf surfaces
+G091 0 w Green canopy above and around the small grapes
+G096 0 w Light green blade surfaces in front of the lattice
+T579 1 c Dense whitish powdery patches and speckling on leaves above and behind green fruit
+T588 1 w Discrete brown spots on the top leaflets and dark patches with yellow borders below
+T637 1 w Multiple pale circular lesions on mottled blades to the right of green fruit
+T692 1 c Numerous pale yellow speckles across several leaflets held over a palm
+T707 1 w Brown patches surrounded by yellow on leaflets just below the green tomatoes
+T722 1 w Repeated pale and brown lesions on the spreading lower branch against pavement
+T742 1 c Brown focal lesions on leaves above and below the orange tomato with fine yellow mottling
+T768 1 c Repeated brown and gray patches with curling on several leaflets in hand
+T776 1 c Multiple distinct white powdery spots on lower right leaflet beneath the large tomato
+T001 0 w Green stems and leaflets against the stones, no discrete spots
+T004 0 w Even leaf surfaces on the plant by the paving stones
+T008 0 w Green leaflets beside flowers against a blurred background
+T009 0 c Young flat green leaflets without visible lesions
+T012 0 c Green crinkled leaflets viewed from above without clear spots
+T014 0 w Green foliage arching between rocks, no clear lesions
+T015 0 c Uniform light green blades at the blue edge
+T016 0 w Green blades to the left of flowers with no clear symptoms
+T017 0 c Uniform green tomato blades among other foliage
+T018 0 c Green extended leaf against soil with no visible lesions
+T021 0 w Green leaflets over fallen leaves without spot patterns
+T022 0 w Dense green foliage around fruit clusters
+T023 0 w Uniform green shoot held against dark green foliage
+T027 0 w Green leaves around young fruits in grass
+T029 0 c Flat green blades on the near stem with no clear lesions
+T031 0 w Clear green leaves of a small plant next to a wall
+T039 0 w Light green seedlings without evident blotches
+T044 0 c Green compound leaf in mixed vegetation
+T048 0 c Even green leaflets on either side of a flower
+T056 0 w Upright green plant with no visible lesions near the shoreline
+T063 0 c Clear green blades against concrete, minor edge damage only
+T074 0 c Even green textured blades on a low plant
+T082 0 w Green leaflets near flowers and grass without spots
+T083 0 w Dark green branches over paving stones
+T087 0 c Green blades framing yellow flowers, no clear symptom pattern

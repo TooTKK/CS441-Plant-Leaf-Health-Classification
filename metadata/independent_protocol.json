@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-12-13T15:29:37.697784+00:00",
+  "task": "Screen an individual full-frame photo for visible foliar disease-like symptoms on apple, grape or tomato. No claim of pathogen identification or laboratory diagnosis.",
+  "source": "Direct individual research-grade iNaturalist observations, queried by host species only. Both classes come from the same host search. At least two current IDs supporting the host and eligible CC license. No ML dataset or challenge split. No prior observation or observer from the project's recorded iNaturalist development or evaluation manifests. Exclude records in the existing project observation API caches. One photo per observation, one observation per account across the two new splits.",
+  "selection": "Review host candidates in seeded hash order, without model scores or split assignments. Exclude illegible foliage, plants with ambiguous symptoms, fruit-only shots, isolated mechanical or chewing damage as the only cue to illness, and nonspecific senescence. Require visible repeated lesions, distinct focal or patterned spots or mildew-like growth for positives. Controls require interpretable foliage with no clear symptoms. AI-assisted visual review. No expert review. Community IDs establish host only. Check against prior and new photos by SHA-256, dHash <=5 or pHash <=6 including reflections.",
+  "sample": "Target 10 images per crop and class per split. If supply is limited, use the same feasible count in both classes of a crop in each split. Prefer matched framing for controls. Hash-order accepted positives, then match controls within crop. Randomize matched pairs to validation and test by fixed seed 4411213 before inference. Retain all accepted first-view decisions, including low-confidence scores. Never count details, resizes or retakes as new observations.",
+  "validation": "Paired binary comparison of fixed models on identical photos. Raw KNN, raw logistic regression, frozen ResNet18 features plus LR, PlantVillage ResNet18, field ResNet18, whole-frame DINOv2, DINOv2 plus peak correction, and the packaged Android context classifier. Use original thresholds. Report accuracy, macro F1, class-specific recalls, two-sided exact McNemar comparisons to the app with Holm correction across seven comparisons.",
+  "test": "Single evaluation of the already deployed context model only. Do not tune on either new set. Use the exact Android ONNX artifact on desktop CPU, oriented RGB, 448 square and standard normalization. Report forced binary accuracy at zero with a Wilson 95% interval, macro F1, confusion counts, by-crop results and direct-answer coverage using the stored retake threshold. Save the validation output before running test. Never adjust membership or thresholds based on predictions.",
+  "sha256": {
+    "runs/resnet18/best.pt": "ace9080c7506350468677c02309d9f626f2edb37649cf1b22a26c57cc1d72a27",
+    "runs/field_transfer/selected.pt": "e461746010fe356d401cf552f1b128409697c7604887f00b0acfcc30786bee77",
+    "runs/spot_review/photo_health.ts": "0543644eda778c26a293ece564d8ed710643d15d9fc2591c4d5d5f950309ead5",
+    "runs/spot_review/fusion.json": "df9be0027b80bdd93a1b4f0ea4e7507bdcca658ff1b82c0c0b842e16f4325fb6",
+    "runs/spot_review/model.json": "57c5a9e3d44159fa69df53f6e3d759f4a8f0d37122dc05a0b5c96b98d7535053",
+    "runs/android/assets/leaf.onnx": "e39c52e4b3f13f12572b634f420946892f5740430bf84c35bbba89528f659d11",
+    "runs/android/assets/leaf.json": "f152391f20f9f52718b4d3e9d66579bf736659911f1b616259c8a8583a2eac9c",
+    "scripts/train_baselines.py": "96820b3110ff5acbe47c265b3aecbaa8dd8af1618a2cc21cb9562ae1e3bfa3a8",
+    "scripts/research_field_transfer.py": "475d97647240befd27e8f21fa71b3d78a05507de1efcba6dc15842d2c0bd2a9b",
+    "scripts/predict_photo_health.py": "e0c27a35eb0f4abae1ad43bf8f102ddcd399004176893f74d5aca4eee33679bd",
+    "metadata/train.csv": "4103d4936c9cc55d2b9e9af4534d2e74adc047faefcdcedfa9bbf5815d6db012",
+    "metadata/val.csv": "a77094ea33dfa9974c6a54f50e77c78deb7e2f223cdcc0f06c14b80769c79deb",
+    "runs/photo_health/development.csv": "572541284189b32ef929c3f1cf82bf3d03f6728de97391d5ea6863bc9820b8fb",
+    "runs/detail_review/selection_lock.json": "35b45fe72dc454c4e4e5899ca5542bb8b7523c234bda4f12d7ce41e3d22e8ee1",
+    "runs/independent/baselines/knn/model.joblib": "0f624a3bdcc65943e0693a8a2a7956c3fb9d092b6a9824fe3770db67b7c0cd0d",
+    "runs/independent/baselines/pixel_lr/model.joblib": "7b060839b5f19285269e6010af4bf4a01689a711260821a242ca5ab9e0d34ab3",
+    "runs/independent/baselines/resnet_lr/model.joblib": "cf2137cf7c6a57ed286b0544e75d81769867e1201a4c4a93d6fe3d35a730fe5a"
+  }
+}

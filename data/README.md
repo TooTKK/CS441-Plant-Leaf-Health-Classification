@@ -1,5 +1,22 @@
 # LeafCheck data access
 
+## Independent validation and test
+
+The [current evaluation](../reports/independent/README.md) uses individual iNaturalist observations. The [validation manifest](../metadata/independent_validation.csv) and [test manifest](../metadata/independent_test.csv) contain each photo URL, source page, attribution, license, label, visual evidence and SHA-256 digest. The authors retain their rights. Follow each license, including noncommercial and attribution conditions. The earlier Drive archives below cover a different collection.
+
+Run these commands from the repository root using Python 3.9 or newer. The first two commands work offline without weights or images. The third fetches the 120 original iNaturalist large JPEG derivatives, about 63 MiB. It preserves existing files and rejects changed content. The last command checks all local image files offline.
+
+```sh
+python3 scripts/independent_data.py --prior
+python3 scripts/independent_eval.py verify
+python3 scripts/independent_data.py --download
+python3 scripts/independent_data.py --images
+```
+
+If a source disappears or changes, use the matching archived photo from the team. Keep the paths in the manifests. A replacement photo would change the frozen evaluation.
+
+## Earlier Google Drive archives
+
 [Open the CS 441 project data folder in Google Drive](https://drive.google.com/drive/folders/1tCWw_wMxbjxaC0nQIFvWzw1aCZi9MZT7)
 
 ## Request or grant access

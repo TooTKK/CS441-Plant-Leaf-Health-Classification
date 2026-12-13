@@ -1,16 +1,28 @@
 # Plant Leaf Health Classification
 
-This CS 441 project classifies **tomato, grape, and apple** leaves as Healthy (0) or Diseased (1).
+**[Final technical report](reports/final/README.md)** · [One-page PDF](reports/final/LeafCheck.pdf) · [Android retake walkthrough](reports/final/README.md#leafcheck-on-android) · [Evaluation records](reports/independent/README.md)
+
+This CS 441 project screens **tomato, grape, and apple** photos for visible leaf symptoms. A negative result means the leaves appear healthy in this view. The app cannot confirm a diagnosis.
+
+## Independent validation and final test
+
+The [current evaluation](reports/independent/README.md) uses 120 individual iNaturalist observations from 120 accounts. We defined the task and the labels, matched framing within each crop and locked two balanced sets before scoring. The eight fixed pipelines share [60 validation photos](metadata/independent_validation.csv). The Android context model scored **44/60 (73.3%)** on validation. No difference against a baseline reached significance after correcting for seven comparisons.
+
+Only the previously fixed Android model ran on the [60 final test photos](metadata/independent_test.csv). It scored **49/60 (81.7%)** with all first views counted and detected 21 of 30 photos with visible symptoms. AI-assisted visual labels have no expert confirmation. The [data guide](data/README.md#independent-validation-and-test) explains how to retrieve the photos and verify the scores.
+
+## Earlier data releases
+
+The [108-photo comparison](reports/final/README.md#5-the-collaborators-108-photo-release) combines the original 48 cases with 60 simple-background photos. The app scored 101/108 (93.52%). The panel was reviewed before this evaluation and includes one known training overlap. It is reported separately from the independent test.
 
 **Project data** · [Google Drive folder](https://drive.google.com/drive/folders/1tCWw_wMxbjxaC0nQIFvWzw1aCZi9MZT7) · [Request access, share with a grader and restore the data](data/README.md)
 
-For the original test set, download [the 48-photo evaluation ZIP](https://drive.google.com/file/d/1gRXYAy0Gcav1WeuIIdDJAud5xZJWV_mC/view?usp=drivesdk). To check the reported model comparisons without downloading images or weights, use [the saved scores and source records](https://drive.google.com/file/d/1qGFR9n4zYvH8J3IcrlVNjKv-iKcQ_ntO/view?usp=drivesdk). The Drive folder uses restricted access. Sign in with the account you want to use and select **Request access** if prompted.
+The Drive archives cover earlier work, including the [original 48 photos](https://drive.google.com/file/d/1gRXYAy0Gcav1WeuIIdDJAud5xZJWV_mC/view?usp=drivesdk) and [retrospective scores and source records](https://drive.google.com/file/d/1qGFR9n4zYvH8J3IcrlVNjKv-iKcQ_ntO/view?usp=drivesdk). The original 48, Wikimedia Commons, university articles and other previously examined cases are supplementary checks. None contribute to the current validation or test totals. Sign in with the account you want to use and select **Request access** if prompted.
 
 ## Android app
 
 [LeafCheck for Android](android/README.md) runs the context model offline. Take a photo, select one from the gallery or try a sample. An interactive results page opens automatically. Tap a yellow ring to inspect a possible symptom or hide the rings to see the original details. If the first view is uncertain, the app can check one additional view of the same plant. The app does not request Internet access. The build guide includes model export, device verification and an offline browser demo.
 
-## Context model and paired comparison
+## Earlier context model and paired comparison
 
 The [experiment notes](DETAIL_REVIEW.md) cover the latest classifier, first-view accuracy, coverage after one retake and comparisons with four earlier pipelines. The original 48 photos remain a separate evaluation. On those photos the new classifier got 47/48, the whole-frame DINOv2 got 48/48 and the original ResNet18 got 24/48. These photos have been examined during earlier work.
 
@@ -53,7 +65,7 @@ We selected individual iNaturalist records, with one observation per contributor
 
 Extract the local `runs/paired_photos/paired_review.zip` to view both photos and their credits in `index.html`. Run `python scripts/evaluate_paired_photos.py --verify-only` to verify the files. With the original frozen model in `runs/photo_health/`, run `python scripts/evaluate_paired_photos.py --device cuda` to regenerate the paired scores, or omit the device option to use CPU.
 
-## Independent photo check
+## Earlier independent photo check
 
 We chose the model and its retake rule on development images before reviewing the new panel. We selected 70 individual photos from 70 different iNaturalist accounts, balancing health status within crop. The panel excludes known contributors from earlier project evaluations and supplementary training. We screened for exact and perceptual overlap with 27,691 prior photos, including mirrored versions. The model gets one vote per photo. [Evidence, credits and image hashes](metadata/photo_health_confirmation.csv)
 
@@ -74,7 +86,7 @@ The reference combines community identification with AI-assisted visual review. 
 
 The single-photo CPU path reproduced all 70 GPU classifications and retake flags. In follow-up checks, multiplying pixel brightness by 0.60 or 1.35 preserved all binary decisions. Resizing to a maximum side of 640 pixels and saving at JPEG quality 65 changed one decision. These checks reuse the same 70 photos.
 
-The earlier synthetic background experiment remains a failure case. On 90 healthy validation photos the new model made zero false alarms. On the same masked leaves pasted at full size, it produced 190/720 false alarms with flat backgrounds and 424/720 with field scenes. The latter condition triggered 688 retake suggestions, including 393 of the 424 errors. Changing the background and introducing a cutout boundary can affect the prediction. The 720 pairings reuse 90 validation photos and 24 scenes. See the [photo results and stress tests](runs/photo_health/photo_health_results.pdf).
+The earlier synthetic background experiment remains a failure case. On 90 healthy validation photos the new model made zero false alarms. On the same masked leaves pasted at full size, it produced 190/720 false alarms with flat backgrounds and 424/720 with field scenes. The latter condition triggered 688 retake suggestions, including 393 of the 424 errors. Changing the background and introducing a cutout boundary can affect the prediction. The 720 pairings reuse 90 validation photos and 24 scenes. The earlier local report is stored at `runs/photo_health/photo_health_results.pdf` in the development workspace.
 
 ## Cross-source photo check
 
@@ -116,8 +128,8 @@ To verify the reported scores with the original locked artifacts, run `python sc
 |---|---:|
 | Training | 18,970 |
 | Validation | 4,747 |
-| Independent test candidates | 107 |
-| Final evaluation | 48 |
+| Original candidates | 107 |
+| Original evaluation | 48 |
 
 ## Download data
 
@@ -125,7 +137,7 @@ Use the [Drive download guide](data/README.md#choose-your-downloads) to select t
 
 The earlier [data-v1 release](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/tag/data-v1) remains a separate download option for repository members. The [original evaluation ZIP](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/download/data-v1/leaf_final_evaluation_v1.zip) includes the 48 images, frozen manifest and photo credits.
 
-Training and validation use PlantVillage, split approximately 80/20 with seed 42 and leaf grouping. The 107 original test candidates are pending review. The final evaluation uses eight apparently healthy and eight diseased photos per crop from individual iNaturalist observations. [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset) · [Final evaluation methods](data/final_evaluation/README.md)
+Original baseline training and internal validation use PlantVillage, split approximately 80/20 with seed 42 and leaf grouping. The original 48-photo evaluation uses eight apparently healthy and eight symptomatic photos per crop from individual iNaturalist observations. [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset) · [Original evaluation methods](data/final_evaluation/README.md)
 
 Image lists, labels, and sources are in `metadata/`. See [data notes](data/README.md) for usage and attribution.
 
@@ -135,13 +147,13 @@ The raw-pixel KNN, raw-pixel logistic regression and frozen ResNet18 features wi
 
 ## ResNet18 baseline
 
-The validation-selected checkpoint classified 4,742 of 4,747 validation photos correctly (99.89%). On the independent final set it classified all 48 photos as diseased, giving 24 correct predictions (50%). [Per-image predictions](runs/resnet18/final_evaluation/predictions.csv) · [Final metrics](runs/resnet18/final_evaluation/metrics.json) · [Background and leaf-size controls](runs/domain_shift/final_evaluation/summary.json)
+The validation-selected checkpoint classified 4,742 of 4,747 PlantVillage validation photos correctly (99.89%). On the original 48 photos it classified all as diseased, giving 24 correct predictions (50%). [Per-image predictions](runs/resnet18/final_evaluation/predictions.csv) · [Original metrics](runs/resnet18/final_evaluation/metrics.json) · [Background and leaf-size controls](runs/domain_shift/final_evaluation/summary.json)
 
 Save the evaluated checkpoint as `runs/resnet18/best.pt` and score the frozen set with `python scripts/evaluate_resnet18.py --split final_evaluation --device cpu`. To score the 107 original candidates, use `--split test_candidates`. To train the baseline, run `python scripts/train_resnet18.py`. [Download the evaluated ResNet18 checkpoint](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/download/data-v1/resnet18_epoch6_ace9080c.pt)
 
 Optional data check: `python scripts/verify_dataset.py --data-root .` (install `requirements.txt` first).
 
-## Per-leaf predictions on the final photographs
+## Per-leaf predictions on the original photographs
 
 We visually boxed 293 identifiable apple and grape leaf blades or tomato leaflets across the 48 test photographs. Each photograph contributes one prediction based on the mean of its crop scores. On these same images the leaf mean classified 25/48 correctly (52.1%) and the full-frame baseline classified 24/48 correctly (50.0%). This paired analysis was designed after the baseline result was known. Health reference labels apply at the photograph level. [Reviewed leaf boxes](metadata/final_evaluation_leaf_boxes.csv)
 

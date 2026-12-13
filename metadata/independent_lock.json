@@ -1,0 +1,27 @@
+{
+  "protocol_sha256": "d678a0309f85542e19ae6bc31840691991531b820b42266d73a52cb5e899ece9",
+  "seed": 4411213,
+  "rank_prefix": "leaf-host-only-cs441-v3-",
+  "eligible_one_per_account": {
+    "Grape": 362,
+    "Tomato": 798,
+    "Apple": 827
+  },
+  "screened": {
+    "Tomato": 798,
+    "Apple": 192,
+    "Grape": 192
+  },
+  "prior_fingerprints": 28122,
+  "prior_accounts": 540,
+  "prior_cached_observations": 4239,
+  "shortlist": 138,
+  "shortlist_duplicates_excluded": 0,
+  "shortlist_sha256": "c10d741bff2b2faf1882ce8c00b97dcf05f45ff5329c7880f4a78c8bbe625663",
+  "app_retake_below_abs_margin": 1.8172212961878857,
+  "manifest_sha256": {
+    "validation": "e429f4d3a8cace437ebf42da10d01ec80d26c856b5b12d91b3be01b390666da8",
+    "test": "611a7bd45317b82ca913f3fcc2fbcaf128b4058ac914463c8f3603c9f1a46022"
+  },
+  "locked_utc": "2026-12-13T15:39:47.458915+00:00"
+}

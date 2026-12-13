@@ -1,7 +1,7 @@
-"""Rebuild or check the supplementary final-test-108-v1 comparison.
+"""Report only the simple-background subset of the team's archived release.
 
-Run verify from a clean checkout. The other commands require the private release
-extracted under runs/collaborator_108/release and the frozen local models.
+The verify and report commands work offline. Full inference uses the private
+release under runs/collaborator_108/release and the frozen local models.
 """
 import argparse
 from collections import Counter
@@ -16,8 +16,11 @@ from independent_eval import APP, BASELINES, align, classify, infer
 RUN = ROOT / "runs/collaborator_108"
 DATA = RUN / "release"
 OUT = ROOT / "reports/final"
-SCORES = OUT / "combined_predictions.csv"
-METRICS = OUT / "combined_metrics.csv"
+ARCHIVE = ROOT / "reports/historical"
+SCORES = ARCHIVE / "combined_predictions.csv"
+METRICS = ARCHIVE / "combined_metrics.csv"
+SUBSET_SCORES = OUT / "supplementary_predictions.csv"
+SUBSET_METRICS = OUT / "supplementary_metrics.csv"
 FIELD = ("resnet", "field_resnet", "whole", "peak")
 OVERLAP = "tomato_1_91eaedb951"  # UGA1234099, also PlantDoc TRAIN/Pest2371.jpg
 PANELS = ("original_field", "simple_background")
@@ -98,11 +101,18 @@ def calculate(rows):
     if cells != {(p, s, y): n for p, n in zip(PANELS, (8, 10))
                  for s in ("Apple", "Grape", "Tomato") for y in (0, 1)}:
         raise ValueError("Panel counts changed")
-    groups = {k: [r for r in rows if r["panel"] == k] for k in PANELS}
-    groups["pooled"] = rows
+    return summaries(rows, historical=True)
+
+
+def summaries(rows, historical=False):
+    if historical:
+        groups = {k: [r for r in rows if r["panel"] == k] for k in PANELS}
+        groups["pooled"] = rows
+    else:
+        groups = {"simple_background": rows}
     groups["without_known_overlap"] = [r for r in rows if r["image_id"] != OVERLAP]
-    if len(groups["without_known_overlap"]) != 107:
-        raise ValueError("Expected the known training overlap in the pooled evaluation")
+    if len(groups["without_known_overlap"]) != len(rows) - 1:
+        raise ValueError("Expected the known overlap in the simple-background photos")
     for species in ("Apple", "Grape", "Tomato"):
         groups[species] = [r for r in rows if r["species"] == species]
     metrics = []
@@ -119,19 +129,39 @@ def calculate(rows):
     return as_csv(metrics)
 
 
+def supplementary():
+    rows = read_csv(SCORES)
+    if METRICS.read_text() != calculate(rows):
+        raise ValueError("Archived scores and metrics disagree")
+    original = {r["sha256"] for r in read_csv(ROOT / "metadata/final_evaluation.csv")}
+    if {r["sha256"] for r in rows if r["panel"] == "original_field"} != original:
+        raise ValueError("The excluded photos differ from the earlier iNaturalist panel")
+    selected = [r for r in rows if r["panel"] == "simple_background"]
+    hashes = {r["sha256"] for r in selected}
+    for split in ("validation", "test"):
+        independent = read_csv(ROOT / "metadata" / f"independent_{split}.csv")
+        if hashes.intersection(r["sha256"] for r in independent):
+            raise ValueError(f"Exact overlap with independent {split}")
+    return [(SUBSET_SCORES, as_csv(selected)), (SUBSET_METRICS, summaries(selected))]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["verify", "field", "android", "merge"])
+    parser.add_argument("command", choices=["verify", "report", "field", "android", "merge"])
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     args = parser.parse_args()
-    if args.command == "verify":
-        if METRICS.read_text() != calculate(read_csv(SCORES)):
-            raise ValueError("Supplementary scores and metrics disagree")
-        print("Verified 108 images, 8 pipelines and 7 summaries per pipeline.")
+    if args.command in ("verify", "report"):
+        for file, content in supplementary():
+            if args.command == "report" and not file.exists():
+                with file.open("x", encoding="utf-8", newline="") as f:
+                    f.write(content)
+            if file.read_text(encoding="utf-8") != content:
+                raise ValueError(f"Supplementary results differ from {file.name}")
+        print("Verified 60 simple-background photos and 8 models, including results without the known overlap.")
     elif args.command == "merge":
         rows = merge(inputs())
         metrics = calculate(rows)
-        OUT.mkdir(parents=True, exist_ok=True)
+        ARCHIVE.mkdir(parents=True, exist_ok=True)
         for file, content in [(SCORES, as_csv(rows)), (METRICS, metrics)]:
             if file.exists() and file.read_text() != content:
                 raise ValueError(f"Run differs from archived {file.name}")

@@ -11,10 +11,10 @@ LeafCheck helps a gardener decide whether an apple, grape or tomato leaf deserve
 | Evaluation question | Evidence | Android context model |
 |---|---|---:|
 | How do the eight fixed approaches compare on new observations? | Shared external validation, 60 images | 44/60 · 73.33% |
-| How does the app perform on the team's existing collection? | Supplementary comparison, 48 original + 60 simple-background images | 101/108 · 93.52% |
+| How does the app perform on simpler backgrounds? | [Supplementary comparison](#5-supplementary-comparison-on-60-simple-background-photos), 60 web photos | 54/60 · 90.00% |
 | How well does the fixed model perform on the reserved sample? | **Independent final test, 60 different images** | **49/60 · 81.67%** |
 
-Each row answers a separate question. The 108-image release reuses earlier cases and includes a known training overlap. The final estimate uses only the last row. Every first view counts, including views for which the app would ask for another photo.
+Each row answers a separate question. The supplementary set excludes the earlier iNaturalist panel and contains one known training overlap. The final estimate uses only the last row. Every first view counts, including views for which the app would ask for another photo.
 
 ## 1. Task and evaluation unit
 
@@ -26,13 +26,17 @@ The photograph is the evaluation unit. A photograph can contain multiple leaves.
 
 ### Data used by each approach
 
+The pixel methods use no pretraining. The three ResNet18 pipelines start from [ImageNet-1K weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html). ImageNet-1K has [1,281,167 training images](https://huggingface.co/datasets/ILSVRC/imagenet-1k). The DINOv2 pipelines use Meta’s [ViT-B/14 weights trained by distillation on LVD-142M](https://github.com/facebookresearch/dinov2/blob/main/MODEL_CARD.md). These upstream corpora are separate from our project training counts.
+
+All eight models share 60 external validation observations and the 60 supplementary web photos. Only the fixed Android model was scored on the separate 60-photo final test.
+
 | Model | Fitting data | Internal selection data |
 |---|---|---|
 | Pixel KNN | 18,970 PlantVillage | 4,747 PlantVillage |
 | Pixel logistic regression | 18,970 PlantVillage | 4,747 PlantVillage |
 | Frozen ResNet18 features + logistic regression | 18,970 PlantVillage | 4,747 PlantVillage |
 | Fine-tuned ResNet18 | 18,970 PlantVillage | 4,747 PlantVillage |
-| Field-trained ResNet18 | 582 PlantDoc photos and draws from the PlantVillage training pool | 136 PlantDoc |
+| Field-trained ResNet18 | The selected two epochs sampled 436 distinct PlantDoc photos and 570 distinct PlantVillage photos | 136 PlantDoc |
 | Whole-frame DINOv2 | 4,005 photos from the four sources below | 136 PlantDoc + 62 iNaturalist |
 | DINOv2 with peak correction | Same 4,005 photos, with additional location annotations on a subset | Same 198 photos, including 36 with localizable targets used to select the patch classifier |
 | **DINOv2 with context pooling** | **Same 4,005 photos, original and augmented views, and the existing patch classifier** | **Same 198 photos under five image conditions** |
@@ -68,7 +72,7 @@ We selected these [three baselines](../../scripts/train_baselines.py) by macro F
 ### Two fine-tuned CNNs
 
 4. **PlantVillage ResNet18** starts with ImageNet weights and a two-output classifier. We updated the entire network for six epochs using weighted cross-entropy and AdamW. The batch size was 64, weight decay 0.01 and learning rate 0.0003 with cosine decay to 0.00001. Random resized crops and horizontal flips augmented training. The epoch-six checkpoint reached 99.89% on internal PlantVillage validation. [Training code](../../scripts/train_resnet18.py)
-5. **Field-trained ResNet18** addresses the change from isolated leaves to cluttered photos. We compared the original model, a threshold adjustment and fine-tuning from either PlantVillage or ImageNet. Each epoch sampled 150 PlantDoc and 50 PlantVillage views with replacement in each of six crop-by-label groups. Of the 900 PlantDoc draws, each had a 40% chance of using an annotated leaf crop. The other 300 draws came from PlantVillage. Training used flips, color jitter, batch size 32, label smoothing 0.05 and AdamW with weight decay 0.01. The backbone and classifier learning rates began at 0.0001 and 0.0006 and decayed on a cosine schedule. We chose epoch two of the eight-epoch ImageNet run by mean recall across the six groups on the 136 selection images (93.49%). [Training and selection code](../../scripts/research_field_transfer.py)
+5. **Field-trained ResNet18** addresses the change from isolated leaves to cluttered photos. We compared the original model, a threshold adjustment and fine-tuning from either PlantVillage or ImageNet. The sampling pools held 582 PlantDoc and 18,970 PlantVillage entries. Each epoch sampled 150 PlantDoc and 50 PlantVillage views with replacement in each of six crop-by-label groups. Of the 900 PlantDoc draws, each had a 40% chance of using an annotated leaf crop. The other 300 draws came from PlantVillage. Training used flips, color jitter, batch size 32, label smoothing 0.05 and AdamW with weight decay 0.01. The backbone and classifier learning rates began at 0.0001 and 0.0006 and decayed on a cosine schedule. We chose epoch two of the eight-epoch ImageNet run by mean recall across the six groups on the 136 selection images (93.49%). Replaying the deterministic sampler for the first two epochs yields 1,006 distinct photos across 2,400 draws. [Training and selection code](../../scripts/research_field_transfer.py)
 
 Both CNNs use 192 × 192 inputs. The evaluation always uses a whole frame. The large gap between controlled and field results shows why the internal PlantVillage score alone is a poor guide to phone performance.
 
@@ -131,28 +135,30 @@ The frozen ResNet18 baseline predicted symptoms for every validation photo. The 
 
 [Photo-level validation scores](../independent/validation_scores.csv) · [Confusion counts, intervals and paired tests](../independent/validation.json)
 
-## 5. The collaborator's 108-photo release
+## 5. Supplementary comparison on 60 simple-background photos
 
-The [team release](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/tag/final-test-108-v1) contains 48 original iNaturalist photos and 60 additional simple-background photos. Each crop contributes 36 photos. The second panel includes extension publications, plant protection references, teaching materials, published figures and Flickr. Some photos share a source figure and 24 healthy labels are provisional. These are two previously examined panels. The archive does not document 108 independent side views.
+We selected the 60 photos marked `simple_background` in the [team release](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/tag/final-test-108-v1). The release also contains 48 earlier iNaturalist photos. We matched them by SHA-256 to the earlier project manifest and excluded them from every number in this section. They are separate from both new iNaturalist splits.
 
-We verified the release files and matched all original 48 to the earlier manifest. The three classical baseline columns use the saved release predictions. We ran the two fine-tuned ResNets, the whole-frame and peak models, and the Android export on the archive. The new PlantVillage ResNet18 predictions agreed with the released decisions on all 108 images.
+Each of apple, grape and tomato contributes ten apparently healthy and ten symptomatic images. Sources include university extension publications, plant protection references, teaching materials, published figures and Flickr. Multiple crops of a single figure can share a source. Of the 30 negative references, 24 are provisional visual assessments. The group examined these images in earlier experiments.
 
-| Model | Original 48 | Simple 60 | Combined | Accuracy | Macro F1 |
+We used the three classical baselines' saved predictions and the previously computed scores from the two fine-tuned ResNets, the whole-frame and peak models and the Android export. The PlantVillage ResNet18 decisions agreed with the release on all 60 images. We applied the same binary decision rules as in external validation.
+
+| Model | Correct | Accuracy | Macro F1 | False alarms | Misses |
 |---|---:|---:|---:|---:|---:|
-| Pixel KNN | 25 | 36 | 61/108 | 56.48% | 0.5402 |
-| Pixel logistic regression | 22 | 33 | 55/108 | 50.93% | 0.5082 |
-| Frozen ResNet18 + logistic regression | 24 | 42 | 66/108 | 61.11% | 0.5493 |
-| PlantVillage ResNet18 | 24 | 50 | 74/108 | 68.52% | 0.6549 |
-| Field-trained ResNet18 | 42 | 53 | 95/108 | 87.96% | 0.8779 |
-| Whole-frame DINOv2 | 48 | 53 | 101/108 | 93.52% | 0.9352 |
-| DINOv2 with peak correction | 47 | 55 | **102/108** | **94.44%** | **0.9443** |
-| **Android context model** | **47** | **54** | **101/108** | **93.52%** | **0.9351** |
+| Pixel KNN | 36/60 | 60.00% | 0.5770 | 19 | 5 |
+| Pixel logistic regression | 33/60 | 55.00% | 0.5499 | 14 | 13 |
+| Frozen ResNet18 + logistic regression | 42/60 | 70.00% | 0.6770 | 17 | 1 |
+| PlantVillage ResNet18 | 50/60 | 83.33% | 0.8303 | 9 | 1 |
+| Field-trained ResNet18 | 53/60 | 88.33% | 0.8817 | 0 | 7 |
+| Whole-frame DINOv2 | 53/60 | 88.33% | 0.8833 | 3 | 4 |
+| DINOv2 with peak correction | 55/60 | 91.67% | 0.9161 | 0 | 5 |
+| **Android context model** | 54/60 | 90.00% | 0.8996 | 1 | 5 |
 
-On these cases the app got 32/36 apple, 34/36 grape and 35/36 tomato correct. It made two false alarms and missed five symptomatic photos. Peak correction got one more answer right overall. The different sources, framing and severity make the 93.52% rate a poor estimate for an arbitrary new picture.
+**LeafCheck correctly classified 54/60 (90.00%).** It got 16/20 apple, 18/20 grape and 20/20 tomato photos right. It detected 25/30 symptomatic photos and correctly cleared 29/30 apparently healthy photos. Peak correction got one more photo right. Framing, sources and symptom mix all differ from the independent sample, so the difference in accuracy cannot be attributed to background alone.
 
-**Known overlap.** One supplementary tomato photo, `tomato_1_91eaedb951`, shows the same image as PlantDoc training file `Pest2371.jpg` at a different size. Removing this correctly classified case gives **100/107 (93.46%)** for the app. The earlier review of these panels remains a limitation even after that exclusion. This is why the entire archive stays outside the new validation and test.
+**Known training overlap.** The supplementary tomato image `tomato_1_91eaedb951` is a resized copy of PlantDoc training file `Pest2371.jpg`. Excluding this correct prediction gives **53/59 (89.83%)**. Neither count contributes to the independent test result.
 
-[Combined predictions and overlap flag](combined_predictions.csv) · [Metrics by panel, crop and overlap exclusion](combined_metrics.csv) · [Evaluation script](../../scripts/evaluate_combined.py)
+[60 photo-level predictions](supplementary_predictions.csv) · [Metrics by crop and after overlap exclusion](supplementary_metrics.csv) · [Verification script](../../scripts/evaluate_combined.py)
 
 ## LeafCheck on Android
 
@@ -225,7 +231,7 @@ The sample is small, deliberately balanced and selected for visible evidence. Re
 
 ## Reproduction
 
-From the [repository root](../../), these commands verify the split, check earlier project identifiers, reconstruct the validation and test metrics and recalculate all eight rows for the supplementary release. They use Python 3.9 or newer and the standard library. They run offline without weights or photos.
+From the [repository root](../../), these commands verify the split, check earlier project identifiers, reconstruct the validation and test metrics and recalculate the eight models on the 60 simple-background photos. The script verifies the stored 60-photo subset against the archived release scores, checks the exclusion of the earlier panel and recomputes the 59-photo sensitivity analysis. They use Python 3.9 or newer and the standard library. They run offline without weights or photos.
 
 ```sh
 python3 scripts/independent_data.py --prior
@@ -243,12 +249,13 @@ python3 scripts/package_independent.py
 
 The [data guide](../../data/README.md) covers source licenses and the earlier restricted Drive archives. The new 120 photos have their own retrieval commands above. Full inference needs the matching saved models and runtime versions in the [evaluation notes](../independent/README.md). The public-source links may change. The verification scripts reject a changed file.
 
-For the supplementary comparison, extract the [108-photo ZIP](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/tag/final-test-108-v1) so that `manifest.csv` is in `runs/collaborator_108/release/`. The SHA-256 digest of the downloaded ZIP was `699eaa9e9d95271e40518b5751797964f6a3ae3757ca4a64ee8288b399dea922`. With matching local models and a fresh output directory, these steps reconstruct the additional predictions. The original results used CUDA for the four PyTorch models and CPU for the Android export.
+For the supplementary comparison, extract the [original team archive](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/tag/final-test-108-v1) so that `manifest.csv` is in `runs/collaborator_108/release/`. The SHA-256 digest of the downloaded ZIP was `699eaa9e9d95271e40518b5751797964f6a3ae3757ca4a64ee8288b399dea922`. With matching local models and a fresh output directory, these steps reconstruct the additional predictions. The original results used CUDA for the four PyTorch models and CPU for the Android export.
 
 ```sh
 python scripts/evaluate_combined.py field --device cuda
 python3 scripts/evaluate_combined.py android
 python3 scripts/evaluate_combined.py merge
+python3 scripts/evaluate_combined.py report
 ```
 
 ## Contributions and acknowledgements

@@ -12,7 +12,7 @@ Only the previously fixed Android model ran on the [60 final test photos](metada
 
 ## Earlier data releases
 
-The [108-photo comparison](reports/final/README.md#5-the-collaborators-108-photo-release) combines the original 48 cases with 60 simple-background photos. The app scored 101/108 (93.52%). The panel was reviewed before this evaluation and includes one known training overlap. It is reported separately from the independent test.
+The [supplementary comparison](reports/final/README.md#5-supplementary-comparison-on-60-simple-background-photos) uses only the team's 60 simple-background photos. The app scored **54/60 (90.00%)** and 53/59 (89.83%) after excluding one known training overlap. The earlier iNaturalist cases are excluded. This comparison stays separate from both independent splits.
 
 **Project data** · [Google Drive folder](https://drive.google.com/drive/folders/1tCWw_wMxbjxaC0nQIFvWzw1aCZi9MZT7) · [Request access, share with a grader and restore the data](data/README.md)
 

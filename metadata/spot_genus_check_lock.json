@@ -1,0 +1,15 @@
+{
+  "n": 66,
+  "manifest_sha256": "35a899bc8192171cffbb666a45f869cf7bc54ceb532ed90d5d1184ac4ec389ac",
+  "selection_lock": "8d1fe4411d323908f759550d6997800dd3e674381f7b80d00b16fd0aaa669d3c",
+  "model_sha256": "0543644eda778c26a293ece564d8ed710643d15d9fc2591c4d5d5f950309ead5",
+  "original_model_sha256": "21e04f49ba721e60a442e26593676de7c394d593d4542fde65b217b556bb9b04",
+  "prior_images": 28020,
+  "population": "Individual iNaturalist observations. Exploratory Malus/Vitis transfer including wild species and unspecified hosts. No tomato. One first eligible CC photo per observation and contributor. Exclude project iNaturalist accounts including the development supplement and earlier evaluation panels.",
+  "sampling": "Visual selection from 30 positive and 55 apparently healthy candidates per genus in archived public records. Positive candidate order favors non-powdery examples. Include visible leaf symptoms with Research Grade disease and genus evidence. Controls have Research Grade plant IDs for M. domestica or V. vinifera and no obvious foliar disease. AI-assisted, no expert diagnosis. Framing, host species, and scene may differ by label.",
+  "overlap": "SHA256 plus dHash <= 5 or pHash <= 6 including reflections against project and within panel.",
+  "pointing": "One maximum per positive, including suppressed points. Approximate symptom rectangles in percentages of upright image, annotated before scoring. Compare center and uniform token. Compact subset has <=10% combined target area on the token grid, independent of the clinical severity.",
+  "classification": "Whole margin compared with whole + 0.5*(peak - development midpoint) on all photos. Positive iff >0, exactly one decision per photo. Exact paired test and Wilson reference intervals. Review flags use the pre-existing global threshold or selection 20th percentile absolute fused margin.",
+  "fusion_review_below": 1.9064823627471927,
+  "global_review_below": 1.33728875574985
+}

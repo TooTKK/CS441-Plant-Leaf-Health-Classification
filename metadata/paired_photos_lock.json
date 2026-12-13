@@ -1,0 +1,39 @@
+{
+  "protocol": {
+    "selection_lock_sha256": "c36529686c2bd0edac8f5c2380058039148c3c9dcd06ba806440433f3b5b9ba7",
+    "goal": "For suspected leaf disease in a single plant observation, can requesting one additional view only when the existing screen is uncertain resolve more observations correctly?",
+    "unit": "One iNaturalist observation with two distinct, compatible whole photographs. Require at least two identifiers supporting the research-grade host or pathogen, reuse license, and visible crop foliage in both images. Actual plant identity cannot be guaranteed. Do not count images separately.",
+    "primary": "New observations, no project training or earlier evaluation photo/observation, exclude all project iNaturalist development users. Prefer new photographers. An earlier evaluation contributor can supply a different observation separated by at least 90 days. Flag such returns and report separately. Use one observation per contributor, up to 12 pairs of each class per crop, matched on crop. Assign by metadata and visual review before scoring, giving priority to host evidence and symptom diversity.",
+    "secondary": "Separately revisit previous iNaturalist evaluation observations with a different eligible view. Start with original photo, then first eligible alternative in record order. No balancing or combining with primary. Historical single-photo results known.",
+    "reference": "Disease requires documented crop, supported pathogen identification and compatible visible symptoms in at least one of the two photos. Healthy means no obvious disease in either photo for a supported host identification. Exclude non-foliage, very unclear views, injurious non-disease cases, collages and micrographs. No laboratory confirmation. AI-assisted visual screening.",
+    "frame_order": "For new observations keep the first two eligible distinct views in source order. Flag if the very same leaf cannot be verified. Compare reverse order separately as a sensitivity analysis. Natural observations are a proxy for retakes.",
+    "exclude": "Check exact bytes, dHash<=5 or pHash<=6, including horizontal reflections, against 27821 previously screened images and one another. Historical first photographs are intentionally reused. Exclude any duplicate alternative.",
+    "decision": "Use unchanged DINOv2, m>0 positive. Direct answers require abs(m)>=1.33728875574985. If first answer is weak, request one more view. Give a direct answer only from a decisive frame, keep unresolved otherwise. Report coverage and correct, wrong, unresolved out of all observations. No tuning of model or threshold.",
+    "secondary_metrics": "Also compare binary accuracy on all observations for first-only, averaging both margins when the first is weak, and always averaging both. Keep weak cases in these denominators. A sign change when both margins are weak is exploratory only."
+  },
+  "protocol_sha256": "508dab4396a5c199c824f2cdf9cf952284059f0c96e0a159f4ded2e227769ede",
+  "manifest_sha256": "40b3476a78106f6758630d8a13fdf79a28baa3a18bb4ae319b74b7f5f0af0ae8",
+  "check_hashes": 27821,
+  "n_photos": 294,
+  "n_observations": 147,
+  "n_reused_first_views": 95,
+  "groups": {
+    "('fresh', 'Apple', 1)": 12,
+    "('fresh', 'Grape', 1)": 12,
+    "('fresh', 'Tomato', 1)": 2,
+    "('fresh', 'Apple', 0)": 12,
+    "('fresh', 'Grape', 0)": 12,
+    "('fresh', 'Tomato', 0)": 2,
+    "('historical', 'Apple', 1)": 17,
+    "('historical', 'Grape', 1)": 17,
+    "('historical', 'Tomato', 1)": 21,
+    "('historical', 'Apple', 0)": 14,
+    "('historical', 'Grape', 0)": 12,
+    "('historical', 'Tomato', 0)": 14
+  },
+  "new_cases_by_status": {
+    "new": 39,
+    "returning": 13
+  },
+  "view_notes": "Plant includes different blades or viewpoints of an observation. Detail indicates a different scale or angle. Side indicates apparent opposing surfaces. Same leaf unverified for all cases."
+}

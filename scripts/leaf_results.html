@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>LeafCheck · Results</title>
+<style>
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  :root {
+    color-scheme:light;
+    --ink:#133c2d; --fern:#126344; --muted:#51695c; --rule:#dce6dc;
+    --pine:#104e39; --yellow:#ffdf4e;
+    color:var(--ink); background:#f4f7f0;
+    font:16px/1.5 system-ui,-apple-system,sans-serif;
+  }
+  body { margin:0 auto; width:min(1060px,100%); padding:0 24px 32px }
+  a, button { color:inherit; font:inherit; font-weight:600; cursor:pointer; text-decoration:none;
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+  button { padding:0; background:none; border:0 }
+  :focus-visible { outline:3px solid #2580ba; outline-offset:3px }
+  header, .brand, .tools, .btn, #context, .status, footer, #guidance { display:flex; align-items:center }
+  header, footer { justify-content:space-between; gap:12px }
+  header { min-height:88px }
+  .brand { gap:10px; font-size:23px; letter-spacing:-.045em; font-weight:700 }
+  .tools { gap:8px; flex-wrap:wrap }
+  .btn { gap:7px; justify-content:center; border:1px solid #cdddcf; background:#fff; min-height:44px;
+    font-size:14px; padding:0 15px; border-radius:14px }
+  .btn:active, button[aria-pressed=true] { background:#e1f0df; border-color:#659172 }
+  .solid { background:var(--fern); color:white; border-color:var(--fern) }
+  .solid:active { background:var(--ink) }
+  .icon { flex-shrink:0; width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8;
+    stroke-linejoin:round; stroke-linecap:round }
+  #context { gap:8px; color:var(--muted); font-size:14px; font-weight:500 }
+  #views { display:flex; gap:10px; margin-bottom:18px }
+  #views button { flex:1; display:flex; gap:10px; justify-content:center; align-items:center;
+    border-radius:16px; background:white; border:1px solid var(--rule); padding:10px;
+    font-size:15px; min-width:0 }
+  #views button[aria-pressed=true] { background:var(--pine); color:#fff; border-color:var(--pine) }
+  #views img { width:42px; height:42px; object-fit:cover; border-radius:10px }
+  main { background:#fff; border:1px solid var(--rule); border-radius:26px; overflow:hidden;
+    display:grid; grid-template-columns:1.32fr 1fr; grid-template-areas:"image title" "image details";
+    grid-template-rows:auto 1fr; box-shadow:0 10px 34px #253c2609 }
+  #summary { grid-area:title; padding:34px 32px 0 }
+  .status { gap:8px; color:var(--fern); font-size:12px; letter-spacing:.09em; font-weight:700;
+    text-transform:uppercase }
+  .status::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--tone);
+    box-shadow:0 0 0 4px var(--tint); margin:0 3px }
+  main { --tone:#328354; --tint:#e8f4e7 }
+  main[data-status=inspect] { --tone:#bb5521; --tint:#ffebdc }
+  main[data-status=unclear] { --tone:#96640c; --tint:#fff3d7 }
+  h1 { font-size:clamp(26px,3.3vw,36px); line-height:1.12; letter-spacing:-.043em;
+    margin:13px 0 12px; text-wrap:balance }
+  h2 { font-size:18px; letter-spacing:-.025em; line-height:1.25; margin:0 0 8px }
+  p { margin:0; color:var(--muted); font-size:15px }
+  figure { grid-area:image; min-width:0; align-self:stretch; background:#112b20; display:flex;
+    justify-content:center; flex-direction:column; margin:0 }
+  #stage { isolation:isolate; position:relative; width:100%; overflow:hidden; height:clamp(380px,60vh,580px) }
+  #photo { position:absolute; display:block; user-select:none; -webkit-user-drag:none }
+  #markers { position:absolute; inset:0; pointer-events:none }
+  .ring { position:absolute; border:3px solid var(--yellow); border-radius:50%;
+    box-shadow:inset 0 0 0 1.6px #301e07bb, 0 0 0 1.8px #301e07dd, 0 2px 9px #0005;
+    transform:translate(-50%,-50%); pointer-events:auto; cursor:zoom-in }
+  .ring::before { content:""; position:absolute; inset:-7px; border-radius:50% }
+  .ring span { position:absolute; top:-8px; right:-8px; min-width:23px; line-height:23px;
+    color:#281f09; background:var(--yellow); box-shadow:0 0 0 1.5px #301e07d9;
+    font-size:13px; font-weight:750; border-radius:50% }
+  .ring.zoomed { cursor:zoom-out }
+  .ring:focus-visible { outline-color:white }
+  #details { grid-area:details; padding:0 32px 28px }
+  #inspection { border-top:1px solid var(--rule); padding-top:21px; margin:21px 0 }
+  #inspection .tools { margin-top:15px }
+  #inspection p { font-size:14px }
+  .area { padding:0 12px; border-radius:13px; min-height:44px; display:flex; gap:7px;
+    align-items:center; border:1px solid #cdddcf; font-size:14px }
+  #hide { font-size:14px; color:var(--fern); margin-left:auto; min-height:44px; padding:0 4px }
+  #guidance { padding:12px 14px; border-radius:14px; background:#f2f6ef; gap:11px; align-items:flex-start }
+  #guidance .icon { margin-top:1px }
+  #guidance p { font-size:14px; color:var(--ink) }
+  #actions { margin-top:17px }
+  #actions a { flex:1; font-size:16px; min-height:49px }
+  #time { margin-top:17px; color:var(--muted); font-size:13px }
+  footer { padding:16px 2px; font-size:13px; color:var(--muted); align-items:baseline; flex-wrap:wrap }
+  details { width:100% }
+  summary { cursor:pointer; width:fit-content; font-weight:600 }
+  #credits { white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0; font-size:13px }
+  @media(max-width:799px) {
+    body { max-width:570px; padding:0 15px 22px }
+    header { min-height:71px; gap:6px }
+    .btn { padding:0 12px }
+    .brand { font-size:21px; gap:8px }
+    .brand svg { width:33px; height:33px }
+    #views { gap:6px; margin-bottom:13px }
+    #views button { padding:6px 2px; border-radius:13px; font-size:12px; gap:4px; flex-direction:column }
+    #views img { width:32px; height:31px; border-radius:8px }
+    #views.pair button { flex-direction:row; font-size:14px; gap:8px }
+    main { display:flex; flex-direction:column; border-radius:22px }
+    #summary { padding:20px 18px 16px }
+    h1 { margin:8px 0; font-size:clamp(25px,7vw,30px) }
+    .status { font-size:11px }
+    p { font-size:14px }
+    #stage { height:clamp(176px,75vw,45vh) }
+    #details { padding:18px }
+    #inspection { margin:0 0 15px; padding-top:0; border:0 }
+    #inspection .tools { margin-top:11px; gap:6px }
+    #inspection h2 { font-size:17px; margin-bottom:5px }
+    .area { padding:0 10px }
+    #time { margin-top:12px }
+    footer { padding:13px 3px; gap:8px }
+  }
+  @media(max-width:370px) {
+    body { padding-inline:10px }
+    .btn { padding:0 10px; font-size:13px }
+    .brand { font-size:19px }
+    #summary, #details { padding-inline:14px }
+    #context { font-size:12px }
+    .area { padding:0 9px }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6M7 10h6M10 7v6"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 108 108" aria-hidden="true">
+      <rect width="108" height="108" rx="27" fill="#104e39"/>
+      <path d="M28 74C14 30 64 34 83 18C91 59 74 83 39 80L69 40Z" fill="#d9f6a0"/>
+      <path d="M25 87L51 59" stroke="#d9f6a0" stroke-width="5" stroke-linecap="round"/>
+      <path d="M28 18L31 26L39 29L31 32L28 40L25 32L17 29L25 26Z" fill="white"/>
+    </svg>
+    LeafCheck
+  </div>
+  <div id="native" class="tools" hidden>
+    <a class="btn solid" href="/close">Done</a>
+  </div>
+  <div id="context">Photo results</div>
+</header>
+<nav id="views" aria-label="Select a photo" hidden></nav>
+<main>
+  <section id="summary" aria-live="polite">
+    <div class="status" id="label">Leaf check</div>
+    <h1 id="verdict">Loading results…</h1>
+    <p id="reason"></p>
+  </section>
+  <figure aria-label="Leaf photo with optional inspection rings">
+    <div id="stage">
+      <img id="photo" alt="Leaf being examined">
+      <div id="markers"></div>
+    </div>
+  </figure>
+  <section id="details">
+    <div id="inspection">
+      <h2 id="location" aria-live="polite"></h2>
+      <p id="tip"></p>
+      <div id="controls" class="tools">
+        <div id="areas" class="tools" style="margin:0"></div>
+        <button id="hide" type="button">Hide rings</button>
+      </div>
+    </div>
+    <div id="guidance">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16a7 7 0 1 1 8 0l-1 2H9zM10 21h4M12 18v-6m-2-2 2 2 2-2"/></svg>
+      <p id="advice"></p>
+    </div>
+    <div id="actions" class="tools" hidden>
+      <a class="btn solid" id="next" href="/next">Retake</a>
+      <a class="btn" id="restart" href="/restart">New check</a>
+    </div>
+    <div id="time" hidden></div>
+  </section>
+</main>
+<footer>
+  <span>Visual screening only. A photo cannot confirm the cause of a symptom.</span>
+  <details id="creditBlock" hidden>
+    <summary>Sample photo credits</summary>
+    <p id="credits"></p>
+  </details>
+</footer>
+<script id="data" type="application/json">__SCAN_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const report = JSON.parse($('data').textContent);
+const embedded = location.hostname === 'leafcheck.invalid';
+const samples = report.mode === 'samples';
+const pair = report.mode === 'pair';
+const photos = report.photos;
+const names = { apple:'Apple', grape:'Grape', tomato:'Tomato', pair1:'View 1', pair2:'View 2' };
+const photo = $('photo');
+let index = 0, areas = [], focused = -1, visible = true;
+
+$('native').hidden = !embedded;
+$('context').hidden = embedded;
+$('context').textContent = samples ? 'Sample results' : pair ? 'Two views' : 'Photo results';
+if (report.credits) {
+  $('creditBlock').hidden = false;
+  $('credits').textContent = report.credits;
+}
+
+// The classifier decides whether to show any ring. Keep its best patch and
+// look for other well-separated local maxima supported by nearby patches.
+function locate(p) {
+  if (!p.marker || !p.heat || p.heat.length !== 1024) return [];
+  const scores = p.heat;
+  const best = Math.max(...scores);
+  const limit = Math.max(p.show, best - .8);
+  const peaks = [];
+  scores.forEach((value, i) => {
+    if (value < limit) return;
+    const x = i % 32, y = Math.floor(i / 32);
+    let support = 0;
+    for (let row = Math.max(y-1,0); row <= Math.min(y+1,31); row++) {
+      for (let col = Math.max(x-1,0); col <= Math.min(x+1,31); col++) {
+        const neighbor = scores[row*32+col];
+        if (neighbor > value) return;
+        if (neighbor >= p.show) support++;
+      }
+    }
+    if (value === best || support >= 3) peaks.push({x:(x+.5)/32, y:(y+.5)/32, value});
+  });
+  const kept = [];
+  for (const point of peaks.sort((a,b) => b.value - a.value)) {
+    if (kept.every(p => Math.hypot(p.x-point.x,p.y-point.y) >= .20)) kept.push(point);
+    if (kept.length === 3) break;
+  }
+  return kept;
+}
+
+function outcome(p) {
+  if (p.weak && !(pair && report.agree)) return 'unclear';
+  return p.positive ? 'inspect' : 'clear';
+}
+
+function summarize(current) {
+  const result = pair ? photos[1] : current;
+  const status = outcome(result);
+  const source = samples ? (current.sample.startsWith('pair') ? 'Grape · ' : '') +
+    names[current.sample] + ' · Sample ' + (index+1) + ' of ' + photos.length
+    : pair ? (report.agree ? 'Both views' : 'Second view') + ' · Final result'
+    : current.sample ? (current.sample === 'pair1' ? 'Grape · First view' : names[current.sample]+' · Sample')
+    : 'Your photo · Leaf check';
+  document.querySelector('main').dataset.status = status;
+  $('label').textContent = source;
+  const uncertain = status === 'unclear';
+  const retake = uncertain && !pair;
+  $('verdict').textContent = uncertain ? (pair ? 'Still uncertain' : 'One more view')
+      : status === 'inspect' ? 'Possible disease' : 'No obvious symptoms';
+  $('reason').textContent = uncertain ? (pair ? 'The two views give too little evidence for a reliable result.'
+    : 'This photo gives too little evidence for a reliable result.')
+    : status === 'inspect' ? 'The model found signs that may indicate an unhealthy leaf.'
+    : 'The leaf looks healthy in this check. Subtle symptoms can still be missed.';
+  $('advice').textContent = uncertain ? (pair ? 'Check both sides of the leaf in daylight and compare with nearby leaves.'
+    : 'Move closer and photograph the same leaf from a different angle in natural light.')
+    : status === 'inspect' ? 'Look for spots or discoloration on both sides of the leaf. Compare with nearby leaves.'
+    : 'If you see spots on another leaf, check that leaf separately in natural light.';
+  $('actions').hidden = !embedded || samples;
+  $('next').hidden = !retake;
+  $('next').textContent = current.sample === 'pair1' ? 'Next view' : 'Retake';
+  $('restart').classList.toggle('solid', !retake);
+  $('time').hidden = !current.millis;
+  $('time').textContent = 'Analysis time · ' + (current.millis/1000).toFixed(2) + ' s';
+}
+
+// Use the oriented image rectangle for both the preview and the overlay.
+// Letterboxing, resizing and edge-clamped zoom all share one transform.
+function draw() {
+  if (!photo.complete || !photo.naturalWidth) return;
+  const stage = $('stage');
+  const w = stage.clientWidth;
+  if (matchMedia('(max-width:799px)').matches) {
+    stage.style.height = Math.round(Math.min(w * photo.naturalHeight / photo.naturalWidth,
+        Math.max(215, innerHeight * .46))) + 'px';
+  } else {
+    stage.style.height = '';
+  }
+  const h = stage.clientHeight;
+  const zoom = focused >= 0 ? 2.6 : 1;
+  const scale = Math.min(w/photo.naturalWidth,h/photo.naturalHeight) * zoom;
+  const width = photo.naturalWidth*scale, height = photo.naturalHeight*scale;
+  const center = areas[focused] || {x:.5, y:.5};
+  function offset(frame, image, fraction) {
+    if (image < frame) return (frame-image)/2;
+    return Math.max(frame-image, Math.min(0, frame/2 - image*fraction));
+  }
+  const left = offset(w,width,center.x), top = offset(h,height,center.y);
+  Object.assign(photo.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
+  $('markers').textContent = '';
+  if (!visible) return;
+  const size = Math.max(38, Math.min(width,height)*.20);
+  areas.forEach((p,i) => {
+    if (focused >= 0 && i !== focused) return;
+    const ring = document.createElement('button');
+    ring.className = 'ring' + (focused >= 0 ? ' zoomed' : '');
+    ring.setAttribute('aria-label', focused >= 0 ? 'Return to full photo' : 'Inspect area ' + (i+1));
+    Object.assign(ring.style,{left:(left+width*p.x)+'px',top:(top+height*p.y)+'px',
+      width:size+'px',height:size+'px'});
+    if (areas.length > 1 && focused < 0) {
+      const number = document.createElement('span');
+      number.textContent = i+1;
+      ring.append(number);
+    }
+    ring.onclick = () => inspect(i);
+    $('markers').append(ring);
+  });
+}
+
+function inspect(i) {
+  focused = focused === i ? -1 : i;
+  visible = true;
+  describe();
+  draw();
+}
+
+function describe() {
+  const p = photos[index];
+  const count = areas.length;
+  const plural = count === 1 ? 'ring' : 'rings';
+  const view = pair ? (index === 0 ? 'First photo · ' : 'Second photo · ') : '';
+  $('location').textContent = view + (focused >= 0 ? 'Area ' + (focused+1) + ' enlarged'
+      : count ? (count === 1 ? '1 area to inspect' : count + ' areas to inspect') : 'No area marked');
+  $('tip').textContent = !count ?
+      (p.weak ? 'There is no clear location to highlight in this view.'
+        : p.positive ? 'The model flagged the photo but could not localize a symptom.'
+        : 'The model found no clear signs to highlight in this view.')
+    : !visible ? 'The markers are hidden so you can inspect the original details.'
+    : focused >= 0 ? 'The ring shows an approximate location. Tap it again for the full photo.'
+    : count === 1 ? 'Tap the yellow ring to zoom in. Its position is approximate.'
+    : 'Tap a yellow ring to zoom in. The marked locations are approximate.';
+  $('controls').hidden = !count;
+  $('hide').textContent = (visible ? 'Hide ' : 'Show ') + plural;
+  $('areas').textContent = '';
+  areas.forEach((_,i) => {
+    const b = document.createElement('button');
+    b.className = 'area';
+    const selected = focused === i;
+    b.setAttribute('aria-pressed',String(selected));
+    b.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#' + (selected ? 'full' : 'zoom') +
+        '"/></svg>' + (selected ? 'Full photo' : count > 1 ? (i+1) : 'Zoom in');
+    b.setAttribute('aria-label',selected ? 'Full photo' : 'Zoom in on area ' + (i+1));
+    b.onclick = () => inspect(i);
+    $('areas').append(b);
+  });
+}
+
+function select(i) {
+  index = i;
+  focused = -1;
+  visible = true;
+  const p = photos[i];
+  areas = locate(p);
+  Array.from($('views').children).forEach((button,n) => button.setAttribute('aria-pressed',String(n===i)));
+  summarize(p);
+  describe();
+  $('markers').textContent = '';
+  photo.alt = p.sample ? names[p.sample] + ' sample leaf' : 'Selected leaf photo';
+  photo.src = 'data:image/jpeg;base64,' + p.image;
+  draw();
+}
+$('hide').onclick = () => {visible = !visible; describe(); draw()};
+photo.onload = draw;
+window.addEventListener('resize', draw);
+if (photos.length > 1) {
+  $('views').hidden = false;
+  $('views').classList.toggle('pair',pair);
+  photos.forEach((p,i) => {
+    const button = document.createElement('button');
+    const thumb = new Image();
+    thumb.alt = '';
+    thumb.src = 'data:image/jpeg;base64,' + p.image;
+    const label = pair ? (i === 0 ? 'First photo' : 'Second photo') : names[p.sample];
+    button.append(thumb, label);
+    button.onclick = () => select(i);
+    $('views').append(button);
+  });
+}
+select(pair ? 1 : 0);
+</script>
+</body>
+</html>

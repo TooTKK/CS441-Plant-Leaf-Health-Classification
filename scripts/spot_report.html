@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeafCheck | Photo review</title>
+<link rel="icon" href="data:,">
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f4f5ef;color:#193b31;font:16px/1.65 system-ui,sans-serif}
+main {max-width:1110px;margin:auto;padding:38px 26px}
+header,.tools,.row,.step,.legend {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kicker {font-weight:650;color:#487965;letter-spacing:.06em;font-size:14px}
+h1 {font-size:clamp(28px,4vw,42px);letter-spacing:-.025em;margin:8px 0 4px;line-height:1.3}
+p,h2 {margin:0}
+p {color:#52685e}
+h2 {font-size:21px}
+.numbers {display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#cdd9cd;border:1px solid #cdd9cd;border-radius:17px;overflow:hidden;margin:22px 0}
+.numbers div {background:white;padding:16px 20px;color:#53675d;font-size:14px}
+.numbers div:nth-child(2) {background:#194b3b;color:#c5e5d8}
+.numbers div:nth-child(2) strong {color:white}
+strong {display:block;font-size:28px;color:#164536;font-weight:640;line-height:1.4;letter-spacing:-.02em}
+button,select {border-radius:10px;background:white;border:1px solid #b6c7bb;color:#214637;font:inherit;cursor:pointer;padding:8px 12px}
+button:disabled {opacity:.4;cursor:default}
+button:enabled:hover {background:#e8f1e8}
+button:focus-visible,select:focus-visible {outline:3px solid #c99126;outline-offset:2px}
+.tools {margin:24px 0 12px;font-size:14px}
+.step {font-variant-numeric:tabular-nums}
+#next {background:#195840;color:#fff}
+.review {display:grid;grid-template-columns:1.36fr 1fr;background:#fff;border:1px solid #d4ded4;border-radius:18px;overflow:hidden;min-height:360px}
+.media {min-width:0;background:#132b24;display:flex;flex-direction:column}
+#scene {height:470px;position:relative;overflow:hidden;display:grid;place-items:center}
+#photo {display:block;position:absolute;width:100%;height:100%;object-fit:contain}
+#layers {position:absolute;pointer-events:none}
+.box {position:absolute;border:2px dashed #c5ffff;background:#1079871a;box-shadow:0 0 0 1px #142c3ba6}
+.spot {width:30px;height:30px;border:3px solid #ffbf48;border-radius:50%;transform:translate(-50%,-50%);position:absolute;box-shadow:0 0 0 2px #2c1d01,inset 0 0 0 1px #170d04}
+.legend {padding:12px 16px;justify-content:center;gap:22px;background:#0e221d;color:#fff;font-size:14px}
+label {cursor:pointer;display:flex;align-items:center;gap:5px}
+input {width:16px;height:16px;accent-color:#6fae94}
+#peak {accent-color:#ffbf48}
+.side {padding:25px 27px;min-width:0}
+#tag {font-size:14px;background:#e4f3e9;color:#116244;border-radius:7px;padding:3px 9px}
+#tag.bad {background:#fae5dc;color:#9b472a}
+#desc {font-size:13px;margin-top:5px;line-height:1.5}
+#verdict {color:#814110;background:#fff3df;border-radius:10px;font-size:14px;padding:11px 13px;margin:15px 0}
+#verdict.ok {background:#edf6ee;color:#1a5d46}
+dl {margin:15px 0 0;font-size:15px}
+dl div {display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e2e9e4;padding:8px 0}
+dt {color:#577062}
+dd {margin:0;font-weight:620;text-align:right}
+a {color:#20644f;text-underline-offset:3px}
+.foot {font-size:13px;margin-top:14px;overflow-wrap:anywhere}
+.foot a {margin-right:12px}
+.notes {margin:24px auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.notes h2 {font-size:17px;margin-bottom:6px}
+.notes p,#caption {font-size:14px}
+@media(max-width:760px){
+main {padding:22px 14px}
+.review,.notes {grid-template-columns:1fr}
+.numbers {grid-template-columns:repeat(2,1fr);margin:14px 0}
+.numbers div {padding:10px 14px;font-size:13px}
+strong {font-size:24px}
+#scene {height:clamp(225px,40svh,385px)}
+.side {padding:17px}
+.step {width:100%}
+.tools {gap:8px;margin:16px 0 10px}
+.legend {gap:13px;font-size:13px}
+.notes {gap:14px}
+p {font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker">CS 441 / Field photo review</span><span class="kicker">28 Malus photos · 38 Vitis photos</span></header>
+<h1>Where did the model find symptoms?</h1>
+<p>Each of 66 observers contributed one photo. Compare the whole-image and combined predictions, then inspect the patch with the highest score.</p>
+<div class="numbers">
+<div>Whole image correct<strong id="base"></strong></div>
+<div>Combined model correct<strong id="new"></strong></div>
+<div>Peak inside a target<strong id="hits"></strong></div>
+<div>Center inside a target<strong id="center"></strong></div>
+</div>
+<p id="caption"></p>
+<div class="tools">
+<select id="filter" aria-label="Filter by result">
+<option value="all">All photos</option><option value="wrong">Combined errors</option><option value="fixed">Corrected by fusion</option>
+<option value="miss">Missed target</option><option value="compact">Small target</option><option value="mark">Marked healthy leaves</option>
+<option value="review">Retakes</option><option value="clear">Direct answers</option>
+</select>
+<select id="crop" aria-label="Filter by plant"><option value="">Both plant groups</option><option>Apple group</option><option>Grape group</option></select>
+<div class="step"><button id="prev">← Previous</button><span id="count" aria-live="polite"></span><button id="next">Next →</button></div>
+</div>
+<section class="review" id="review">
+<div class="media">
+<div id="scene"><img id="photo" alt=""><div id="layers"></div></div>
+<div class="legend">
+<label><input id="peak" type="checkbox" checked>Yellow ring · Peak score</label>
+<label><input id="truth" type="checkbox" checked>Dashed box · Reference symptoms</label>
+</div>
+</div>
+<div class="side">
+<div class="row"><h2 id="name"></h2><span id="tag"></span></div>
+<p id="desc" lang="en"></p>
+<dl>
+<div><dt>Reference</dt><dd id="label"></dd></div>
+<div><dt>Whole image</dt><dd id="old"></dd></div>
+<div><dt>Combined</dt><dd id="fused"></dd></div>
+<div><dt>Localization</dt><dd id="point"></dd></div>
+</dl>
+<div id="verdict"></div>
+<p class="foot" id="author"></p>
+<div class="foot"><a id="source" target="_blank" rel="noreferrer">Observation ↗</a><a id="license" target="_blank" rel="noreferrer">Photo license ↗</a></div>
+</div>
+</section>
+<section class="notes">
+<div><h2>Reading the markers</h2><p>This viewer shows the peak on every photo. The camera only shows a ring when the score passes the display rule. Healthy leaves can have high scores. The boxes mark example symptoms identified before scoring and may omit other affected areas.</p></div>
+<div><h2>Limits of this sample</h2><p>We selected individual iNaturalist photos. Cases include wild species and some identifications at genus level. Controls show cultivated apple or grape species. Framing and host differences may affect results. The sample excludes tomatoes and lacks expert label verification.</p></div>
+</section>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const get = name => document.getElementById(name);
+const {stats,photos}=JSON.parse(get("data").textContent);
+const t=stats.overall;
+get("base").textContent=t.global_only.correct+" / "+t.global_only.n;
+get("new").textContent=t.plus_peak.correct+" / "+t.plus_peak.n;
+get("hits").textContent=t.all.hit+" / "+t.all.n;
+get("center").textContent=t.all.center+" / "+t.all.n;
+get("caption").textContent="Across all photos, fusion missed "+t.plus_peak.missed+" symptomatic cases and raised "+t.plus_peak.false_alarm+" false alarms. "+
+  "The first photo received a direct answer in "+t.plus_peak.direct+" cases. Small targets cover at most 10% of the patch grid. Target size does not measure severity.";
+const picture=get("photo");
+let list=photos,i=0;
+function overlay(){
+  const r=list[i],layer=get("layers");
+  layer.replaceChildren();
+  if(!r || !picture.complete || !picture.naturalWidth)return;
+  const ratio=Math.min(picture.clientWidth/picture.naturalWidth,picture.clientHeight/picture.naturalHeight);
+  layer.style.width=picture.naturalWidth*ratio+"px";
+  layer.style.height=picture.naturalHeight*ratio+"px";
+  function draw(cls,x,y,w,h) {
+    const el=document.createElement("span");
+    el.className=cls;
+    Object.assign(el.style,{left:x+"%",top:y+"%"});
+    if(w) Object.assign(el.style,{width:w+"%",height:h+"%"});
+    layer.appendChild(el);
+  }
+  if(get("truth").checked) for(const [x,y,u,v] of r.boxes)draw("box",x,y,u-x,v-y);
+  if(get("peak").checked) draw("spot",100*r.x,100*r.y);
+}
+function render(){
+  const r=list[i];
+  get("count").textContent=r?(i+1)+" / "+list.length:"No matches";
+  get("prev").disabled=get("next").disabled=list.length<=1;
+  get("review").style.display=r?"":"none";
+  if (!r)return;
+  get("layers").replaceChildren();
+  picture.src=r.src;
+  picture.alt=r.crop+" · "+r.taxon;
+  const ok=(r.fusion>0)==r.label;
+  get("name").textContent=r.crop+" · "+r.id;
+  get("tag").textContent=ok?((r.globalOnly>0)!=r.label?"Corrected":"Correct"):(r.label?"Missed case":"False alarm");
+  get("tag").className=ok?"":"bad";
+  get("desc").textContent=r.taxon+" · "+r.note;
+  get("label").textContent=r.label?"Visible symptoms":"Apparently healthy";
+  get("point").textContent=r.label?(r.hit?"Inside target":"Outside target"):"Healthy control";
+  const pred=v=>v>0?"Possible disease":"No obvious symptoms";
+  get("old").textContent=pred(r.globalOnly);
+  get("fused").textContent=pred(r.fusion);
+  get("verdict").className=r.review?"":"ok";
+  get("verdict").textContent=(r.review?"The camera would request another view. ":"The camera would give a direct answer. ")+
+      (r.shown?"A yellow ring would appear.":"The marker would stay hidden.");
+  get("author").textContent=r.author;
+  get("source").href=r.link;
+  get("license").href=r.license;
+  overlay();
+}
+function filter(){
+  const tests={all:r=>true,wrong:r=>(r.fusion>0)!=r.label,fixed:r=>(r.globalOnly>0)!=r.label&&(r.fusion>0)==r.label,
+    miss:r=>r.label&&!r.hit,compact:r=>r.compact,mark:r=>!r.label&&r.shown,review:r=>r.review,clear:r=>!r.review};
+  list=photos.filter(r=>(!get("crop").value || get("crop").value===r.crop)&&tests[get("filter").value](r));
+  i=0;render();
+}
+get("filter").onchange=get("crop").onchange=filter;
+get("truth").onchange=get("peak").onchange=overlay;
+picture.onload=overlay;
+new ResizeObserver(overlay).observe(get("scene"));
+function advance(n){if(list.length){i=(i+n+list.length)%list.length;render();}}
+get("next").onclick=()=>advance(1);
+get("prev").onclick=()=>advance(-1);
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="SELECT")return;
+  if(e.key==="ArrowLeft")advance(-1);
+  if(e.key==="ArrowRight")advance(1);
+});
+filter();
+</script>
+</body></html>

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LeafCheck</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      font-family: Inter, system-ui, sans-serif;
+      color: #173629;
+      background: #f4f5ef;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 38px 24px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.07fr 1fr;
+      width: min(100%, 984px);
+      background: #fff;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid #dde3d9;
+      box-shadow: 0 18px 56px #27462c0b;
+    }
+    figure { margin: 0; position: relative; background: #14251d; min-height: 486px; overflow: hidden; }
+    #frame { position: absolute; inset: 0; }
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    img.chosen { object-fit: contain; }
+    #ring {
+      position: absolute; width: 36px; height: 36px; transform: translate(-50%, -50%);
+      border: 3px solid #ffbb47; border-radius: 50%; pointer-events: none;
+      box-shadow: 0 0 0 2px #32220ce6, inset 0 0 0 1.5px #32220ce6, 0 1px 8px #181e13ab;
+    }
+    #focusTools { margin: 0 0 10px; }
+    #focusTools p { font-size: 13px; line-height: 1.6; margin: 7px 0 0; }
+    .tools { display: flex; gap: 9px; }
+    .tools button { padding: 0 13px; height: 38px; font-size: 14px; border-radius: 10px; }
+    #zoom::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #db8c12; }
+    figcaption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 50px 24px 20px;
+      background: linear-gradient(transparent, #102315c9);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      color: white;
+      font-size: 14px;
+    }
+    figcaption a { color: inherit; font-size: 12px; text-underline-offset: 3px; }
+    .content { display: flex; flex-direction: column; justify-content: center; padding: 54px 46px; }
+    .crops { color: #51705e; font-size: 15px; font-weight: 600; letter-spacing: .08em; }
+    h1 { font-size: clamp(32px, 4vw, 42px); letter-spacing: -.03em; margin: 10px 0 18px; line-height: 1.3; }
+    h2 { margin: 0 0 6px; font-size: 23px; line-height: 1.4; }
+    #status { min-height: 126px; }
+    #status[data-state="uncertain"] h2, #status[data-state="unresolved"] h2,
+    #status[data-state="disease"] h2 { color: #985414; }
+    #status[data-state="error"] h2 { color: #973e29; }
+    #status[data-state="healthy"] h2 { color: #23744e; }
+    p { font-size: 16px; line-height: 1.8; margin: 0; color: #56655d; }
+    .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    button {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      background: #175638;
+      border: 1px solid #175638;
+      border-radius: 13px;
+      height: 54px;
+      cursor: pointer;
+    }
+    button:hover { background: #103f2a; }
+    button:focus-visible { outline: 3px solid #d3a55b; outline-offset: 4px; }
+    button:disabled { opacity: .55; cursor: progress; }
+    .secondary { color: #175638; background: white; border-color: #b2c3b7; }
+    .secondary:hover { background: #f3f7f1; }
+    .camera { width: 21px; height: 15px; border: 2px solid; border-radius: 4px; position: relative; }
+    .camera::before {
+      content: ""; position: absolute; left: 4px; top: -5px;
+      width: 9px; height: 3px; background: currentColor; border-radius: 2px 2px 0 0;
+    }
+    .camera::after {
+      content: ""; position: absolute; inset: 0; margin: auto;
+      width: 5px; height: 5px; border: 2px solid; border-radius: 50%;
+    }
+    .foot { margin-top: 20px; font-size: 13px; text-align: center; color: #66776d; }
+    .report { color: #26634c; font-size: 13px; margin-top: 8px; text-align: center; text-underline-offset: 3px; }
+    .views {
+      display: flex; gap: 5px; background: #14251de6; padding: 5px; border-radius: 14px;
+      align-self: flex-start; margin-bottom: 14px;
+    }
+    .views button {
+      height: 39px; min-width: 85px; font-size: 14px; background: transparent;
+      border: 0; border-radius: 10px; color: #fff;
+    }
+    .views button[aria-pressed="true"] { background: #edf5e8; color: #17492d; }
+    #reset { height: 42px; font-size: 14px; }
+    #progress { font-size: 13px; color: #536d5d; font-weight: 500; margin-bottom: 7px; }
+    [hidden] { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      #take { display: none; }
+      #choose { color: white; background: #175638; border-color: #175638; }
+      #choose:hover { background: #103f2a; }
+    }
+    @media (max-width: 750px) {
+      body { padding: 18px 16px; }
+      main { grid-template-columns: 1fr; max-width: 510px; border-radius: 20px; }
+      figure { min-height: 0; height: clamp(205px, 35svh, 350px); }
+      figcaption { padding: 32px 18px 14px; font-size: 13px; }
+      .content { padding: 24px; }
+      .crops { font-size: 14px; }
+      h1 { margin: 6px 0 12px; font-size: 31px; }
+      #status { min-height: 100px; }
+      h2 { font-size: 21px; }
+      p { font-size: 15px; }
+      .foot { font-size: 12px; margin-top: 16px; }
+      button { height: 50px; }
+      .actions { gap: 10px; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <figure>
+      <div id="frame">
+        <img id="preview" src="/example.jpg" alt="Sample grape leaf photo">
+        <span id="ring" aria-hidden="true" hidden></span>
+      </div>
+      <figcaption id="credit">
+        <span>Example photo</span>
+        <a href="https://www.inaturalist.org/photos/83259514" target="_blank" rel="noreferrer">© alinatsybaeva · CC BY-NC</a>
+      </figcaption>
+    </figure>
+    <section class="content">
+      <div class="views" id="views" role="group" aria-label="Switch photos" hidden>
+        <button id="original" aria-pressed="false">First view</button>
+        <button id="second" aria-pressed="true">Second view</button>
+      </div>
+      <div class="crops">Apple · Grape · Tomato<!--mode--></div>
+      <h1>LeafCheck</h1>
+      <div id="status" aria-live="polite" aria-atomic="true">
+        <p id="progress" hidden></p>
+        <h2 id="result" hidden></h2>
+        <p id="detail">In daylight, focus on one leaf and let it fill about half the frame. Choose a photo to check for visible symptoms.</p>
+      </div>
+      <div id="focusTools" hidden>
+        <div class="tools">
+          <button id="zoom" class="secondary" aria-pressed="false">Zoom in</button>
+          <button id="mark" class="secondary" aria-pressed="true">Hide ring</button>
+        </div>
+        <p>The yellow ring suggests a place to inspect. Healthy leaves can also have a marker.</p>
+      </div>
+      <div class="actions">
+        <input hidden id="camera" type="file" accept="image/*" capture="environment">
+        <input hidden id="album" type="file" accept="image/jpeg,image/png,image/webp">
+        <button id="take"><span class="camera" aria-hidden="true"></span><span id="takeLabel">Take photo</span></button>
+        <button id="choose" class="secondary">Gallery</button>
+        <button id="reset" class="secondary" hidden>Start over</button>
+      </div>
+      <p class="foot">The server does not store photos. Results cover visible symptoms only.</p>
+      <!--report-->
+    </section>
+  </main>
+  <script>
+    const element = id => document.getElementById(id);
+    const preview = element("preview");
+    const take = element("take");
+    const choose = element("choose");
+    const reset = element("reset");
+    const intro = element("detail").textContent;
+    const views = [];
+    let waiting = false;
+    let busy = false;
+    let active = -1;
+    let zoomed = false;
+    let marked = true;
+
+    function positionFocus() {
+      const frame = element("frame");
+      const ring = element("ring");
+      const view = views[active];
+      const focus = view && view.url === preview.currentSrc && preview.complete &&
+                    preview.naturalWidth && preview.naturalHeight ? view.focus : null;
+      element("focusTools").hidden = !focus;
+      ring.hidden = !focus || !marked;
+      if (!focus) {
+        frame.removeAttribute("style");
+        return;
+      }
+      const w = frame.parentElement.clientWidth;
+      const h = frame.parentElement.clientHeight;
+      const fit = Math.min(w / preview.naturalWidth, h / preview.naturalHeight);
+      const width = preview.naturalWidth * fit * (zoomed ? 2.5 : 1);
+      const height = preview.naturalHeight * fit * (zoomed ? 2.5 : 1);
+      // Center the suspect patch when magnified. Clamp at image edges.
+      function offset(span, size, t) {
+        if (size <= span) return (span - size) / 2;
+        return Math.max(span - size, Math.min(0, span / 2 - size * t));
+      }
+      frame.style.width = width + "px";
+      frame.style.height = height + "px";
+      frame.style.left = offset(w, width, focus.x) + "px";
+      frame.style.top = offset(h, height, focus.y) + "px";
+      ring.style.left = focus.x * 100 + "%";
+      ring.style.top = focus.y * 100 + "%";
+      element("zoom").textContent = zoomed ? "Full photo" : "Zoom in";
+      element("zoom").setAttribute("aria-pressed", String(zoomed));
+      element("mark").textContent = marked ? "Hide ring" : "Show ring";
+      element("mark").setAttribute("aria-pressed", String(marked));
+    }
+    preview.addEventListener("load", positionFocus);
+    new ResizeObserver(positionFocus).observe(element("frame").parentElement);
+    element("zoom").addEventListener("click", () => { zoomed = !zoomed; positionFocus(); });
+    element("mark").addEventListener("click", () => { marked = !marked; positionFocus(); });
+
+    function show(state, title, detail) {
+      element("status").dataset.state = state;
+      element("result").hidden = false;
+      element("result").textContent = title;
+      element("detail").textContent = detail;
+    }
+
+    function controls() {
+      take.disabled = choose.disabled = reset.disabled = busy;
+      element("takeLabel").textContent = waiting ? "Retake" : "Take photo";
+      choose.textContent = waiting ? "Choose retake" : "Gallery";
+      reset.hidden = views.length === 0;
+      reset.textContent = waiting ? "Check a new plant" : "Clear photos";
+      element("views").hidden = views.length < 2 || busy;
+      element("progress").hidden = !waiting && views.length < 2;
+      element("progress").textContent = waiting ? "First view · Retake requested" : "Two views · Same plant";
+    }
+
+    function selectView(index) {
+      active = index;
+      zoomed = false;
+      marked = true;
+      preview.src = views[index].url;
+      positionFocus();
+      preview.alt = index === 0 ? "First leaf photo" : "Second leaf photo";
+      preview.classList.add("chosen");
+      element("credit").hidden = true;
+      element("original").setAttribute("aria-pressed", String(index === 0));
+      element("second").setAttribute("aria-pressed", String(index === 1));
+    }
+
+    function clearViews() {
+      for (const view of views) URL.revokeObjectURL(view.url);
+      views.length = 0;
+      active = -1;
+      positionFocus();
+      waiting = false;
+      preview.src = "/example.jpg";
+      preview.alt = "Sample grape leaf photo";
+      preview.classList.remove("chosen");
+      element("credit").hidden = false;
+      element("result").hidden = true;
+      element("status").dataset.state = "idle";
+      element("detail").textContent = intro;
+      controls();
+    }
+
+    async function sameFile(a, b) {
+      if (a.size !== b.size) return false;
+      const x = new Uint8Array(await a.arrayBuffer());
+      const y = new Uint8Array(await b.arrayBuffer());
+      return x.every((value, i) => value === y[i]);
+    }
+
+    async function inspect(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file || busy) return;
+      const retake = waiting;
+      if (!retake) clearViews();
+      busy = true;
+      controls();
+      show("loading", retake ? "Checking the retake…" : "Checking the leaf…", "Inspecting the full photo and leaf texture.");
+      try {
+        if (file.size > 20 * 1024 * 1024) throw new Error("Choose a photo up to 20 MB.");
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+          throw new Error("Choose a JPEG, PNG or WebP photo.");
+        }
+        if (retake && await sameFile(views[0].file, file)) {
+          throw new Error("You selected the same photo. Try another angle of this plant.");
+        }
+        views.push({file, url: URL.createObjectURL(file)});
+        selectView(views.length - 1);
+        const headers = {};
+        if (retake && views[0].token) headers["X-Leaf-Review"] = views[0].token;
+        const response = await fetch("/predict", {method: "POST", body: file, headers});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error);
+        views[active].focus = data.focus;
+        views[active].token = data.review_token;
+        positionFocus();
+        const positive = data.prediction === "visible_disease";
+        waiting = data.suggest_retake && !retake;
+        const prefix = data.agreement ? "The two views agree. This result uses both. "
+          : retake ? "This result uses the clearer second view. " : "";
+        if (retake && data.suggest_retake) {
+          show("unresolved", "Still uncertain", "Check both sides of the leaf. If needed, ask someone familiar with this plant to inspect it.");
+        } else if (waiting) {
+          show("uncertain", "One more view", "Move closer to the same leaf and photograph it from a different angle.");
+        } else if (positive) {
+          show("disease", "Possible disease", prefix + "Check both sides and nearby leaves for similar spots, discoloration or powdery patches.");
+        } else {
+          show("healthy", "No obvious symptoms", prefix + "These leaves look healthy. Check other suspicious areas separately.");
+        }
+      } catch (error) {
+        if (retake) {
+          if (views.length > 1) URL.revokeObjectURL(views.pop().url);
+          waiting = true;
+          selectView(0);
+        } else {
+          clearViews();
+        }
+        show("error", retake ? "Try another photo" : "Check incomplete",
+             error instanceof TypeError ? "Check that the local server is running and try again." : error.message);
+      } finally {
+        busy = false;
+        controls();
+      }
+    }
+    reset.addEventListener("click", clearViews);
+    element("original").addEventListener("click", () => selectView(0));
+    element("second").addEventListener("click", () => selectView(1));
+    take.addEventListener("click", () => element("camera").click());
+    choose.addEventListener("click", () => element("album").click());
+    for (const id of ["camera", "album"]) element(id).addEventListener("change", inspect);
+    preview.addEventListener("error", () => {
+      if (views.length === 0) element("credit").hidden = true;
+    });
+  </script>
+</body>
+</html>

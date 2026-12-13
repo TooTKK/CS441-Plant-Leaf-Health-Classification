@@ -1,0 +1,54 @@
+{
+  "protocol": {
+    "research_question": "How well does the previously locked whole-photo screen generalize to photographs from a different website and a broader mix of symptoms?",
+    "model_lock_sha256": "c36529686c2bd0edac8f5c2380058039148c3c9dcd06ba806440433f3b5b9ba7",
+    "model_sha256": "21e04f49ba721e60a442e26593676de7c394d593d4542fde65b217b556bb9b04",
+    "baseline_sha256": "e461746010fe356d401cf552f1b128409697c7604887f00b0acfcc30786bee77",
+    "source": "Original individual Wikimedia Commons file pages for each crop or disease. Exclude cross-posted iNaturalist images, machine learning collections, generated illustrations, and non-photographic material. Archive description, author, credit, license and URL.",
+    "sampling": "Aim for 12 symptomatic and 12 apparently healthy photographs per crop. Use smaller balanced crop groups when suitable cases are scarce. Seek varied diseases, framing and authors, including faint symptoms. One representative per apparent photographic series. Favor different contributors and avoid paired versions, mirrored shots and the same plant/session. Multiple distinct cases by a common author may remain. Record their multiplicity.",
+    "labels": "Use commons metadata and model-blind AI-assisted visual review. Require credible crop evidence and visible compatible disease on foliage with a documented disease name for cases. Include foliage without clear signs of disease as controls. Exclude ambiguous discoloration, known noninfectious disorders or pest-only injury, photographs limited to fruit or bare stems, diagrams, composites, microscopy and ambiguous hosts. This is a photo-level visual reference, not a lab diagnosis of plant health.",
+    "independence": "Screen selected photos against all 27,691 previously indexed development and project photos, the latest 70-photo panel and one another. Check exact and perceptual hashes including reflections, screen visual neighbors for displaced crops and cross-posts when available, inspect sources, and freeze references and files before scoring.",
+    "analysis": "Use the same frozen DINOv2 classifier, zero centered margin and existing retake band. Compare to the fixed field ResNet18 on identical full images. Primary denominator includes all images including retake recommendations. Report healthy and diseased recall, per-crop accuracy, retake coverage and per-photo outputs. Interpret as a deliberate cross-source challenge."
+  },
+  "protocol_sha256": "5118f4dbfb11487f617b8f3af93a2e8c0803615f04d86a0bb74b9919e7e02958",
+  "manifest_sha256": "24c8dbaceff6ade3c967caeff3529c5a2274004c78ff08ef2a85fae666dfb809",
+  "annotation_sha256": "44dccece4a3c6bc8b2fb69b240bb1df87ceeada7577c30ba11a49a616ed35c80",
+  "counts": {
+    "Apple": {
+      "apparently_healthy": 9,
+      "visible_disease": 9
+    },
+    "Grape": {
+      "apparently_healthy": 9,
+      "visible_disease": 9
+    },
+    "Tomato": {
+      "apparently_healthy": 12,
+      "visible_disease": 12
+    }
+  },
+  "n": 60,
+  "credit_groups": 52,
+  "repeated_credits": {
+    "Clemson University - USDA Cooperative Extension Slide Series": 3,
+    "Bauer Karl": 2,
+    "Rasbak": 2,
+    "Jerzy Opioła": 2,
+    "Goldlocki": 3,
+    "Forest and Kim Starr": 2
+  },
+  "selection_checks": {
+    "candidate_renditions": 122,
+    "protected_hashes": 27761,
+    "perceptual_matches_excluded": 15,
+    "additional_series_exclusions": [
+      "AP20, possible same apple scab session as a development image",
+      "TH11, same credit and date as a prior tomato nursery photo"
+    ],
+    "embedding_comparison_images": 4644,
+    "largest_kept_cosine": 0.8753851652145386,
+    "audit_sha256": "62892f4313bb1564b2c478a5f30b016f6017778963163702248ebf976433ccaf"
+  },
+  "scene_definition": "Context includes recognizable plant surroundings or visible attachment to a larger plant. Isolated includes plain specimens and extreme details without plant context. This exploratory distinction was made before scoring. Neither group verifies capture on a phone.",
+  "reference_notes": "Disease names describe source claims. One apple scab name comes from a Commons category. Some contributors recur across distinct shoots. No guarantee of independence from foundation model pretraining."
+}

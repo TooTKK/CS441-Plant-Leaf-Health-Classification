@@ -1,6 +1,10 @@
 # Plant Leaf Health Classification
 
-CS 441 final project: classify **tomato, grape, and apple** leaves as Healthy (0) or Diseased (1).
+This CS 441 project classifies **tomato, grape, and apple** leaves as Healthy (0) or Diseased (1).
+
+**Project data** · [Google Drive folder](https://drive.google.com/drive/folders/1tCWw_wMxbjxaC0nQIFvWzw1aCZi9MZT7) · [Request access, share with a grader and restore the data](data/README.md)
+
+For the original test set, download [the 48-photo evaluation ZIP](https://drive.google.com/file/d/1gRXYAy0Gcav1WeuIIdDJAud5xZJWV_mC/view?usp=drivesdk). To check the reported model comparisons without downloading images or weights, use [the saved scores and source records](https://drive.google.com/file/d/1qGFR9n4zYvH8J3IcrlVNjKv-iKcQ_ntO/view?usp=drivesdk). The Drive folder uses restricted access. Sign in with the account you want to use and select **Request access** if prompted.
 
 ## Android app
 
@@ -117,8 +121,9 @@ To verify the reported scores with the original locked artifacts, run `python sc
 
 ## Download data
 
-[Download the ZIP files from the dataset release](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/tag/data-v1).
-Extract them at the repository root. The [final evaluation ZIP](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/download/data-v1/leaf_final_evaluation_v1.zip) contains the 48 images, their frozen manifest and photo credits.
+Use the [Drive download guide](data/README.md#choose-your-downloads) to select the evaluation, paired-view, development or PlantVillage archives. Save the individual ZIPs to one directory and run `python scripts/restore_drive_data.py /path/to/downloads` from the repository root. This verifies each selected archive against [its SHA-256 checksum](metadata/drive_sha256.txt) before extracting it.
+
+The earlier [data-v1 release](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/tag/data-v1) remains a separate download option for repository members. The [original evaluation ZIP](https://github.com/TooTKK/CS441-Plant-Leaf-Health-Classification/releases/download/data-v1/leaf_final_evaluation_v1.zip) includes the 48 images, frozen manifest and photo credits.
 
 Training and validation use PlantVillage, split approximately 80/20 with seed 42 and leaf grouping. The 107 original test candidates are pending review. The final evaluation uses eight apparently healthy and eight diseased photos per crop from individual iNaturalist observations. [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset) · [Final evaluation methods](data/final_evaluation/README.md)
 

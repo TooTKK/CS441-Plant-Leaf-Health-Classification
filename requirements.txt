@@ -1,5 +1,7 @@
 Pillow>=10
 numpy
 scikit-learn
+joblib
+threadpoolctl
 torch>=2.4
 torchvision>=0.19

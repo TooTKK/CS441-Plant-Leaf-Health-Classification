@@ -124,6 +124,10 @@ Training and validation use PlantVillage, split approximately 80/20 with seed 42
 
 Image lists, labels, and sources are in `metadata/`. See [data notes](data/README.md) for usage and attribution.
 
+## Three additional baselines
+
+The raw-pixel KNN, raw-pixel logistic regression and frozen ResNet18 features with logistic regression use the original PlantVillage training and validation splits. The [baseline experiment notes](reports/baselines/README.md) show their validation scores, their predictions on the original 48-photo test in aggregate, and results on a separate 60-photo simple-background panel.
+
 ## ResNet18 baseline
 
 The validation-selected checkpoint classified 4,742 of 4,747 validation photos correctly (99.89%). On the independent final set it classified all 48 photos as diseased, giving 24 correct predictions (50%). [Per-image predictions](runs/resnet18/final_evaluation/predictions.csv) · [Final metrics](runs/resnet18/final_evaluation/metrics.json) · [Background and leaf-size controls](runs/domain_shift/final_evaluation/summary.json)
